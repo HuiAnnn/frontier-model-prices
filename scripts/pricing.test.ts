@@ -1,0 +1,426 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  estimate,
+  selectTier,
+  convert,
+  compareNullable,
+  buildRows,
+  buildModelRows,
+  calculatorRouteKey,
+  pickCalculatorRow,
+  defaultFilters,
+  defaultUsage,
+  validUsage,
+} from '../lib/pricing.ts';
+import {
+  validComparison,
+  comparisonRoutes,
+  comparisonOffer,
+  comparableBenchmark,
+  hasDifference,
+  channelDestination,
+} from '../lib/comparison.ts';
+import type { Catalog, Offer } from '../lib/catalog.ts';
+const read = (name: string) =>
+  JSON.parse(
+    readFileSync(new URL('../data/' + name + '.json', import.meta.url), 'utf8'),
+  ) as unknown;
+const data = {
+  ...(read('snapshot') as object),
+  models: read('models'),
+  offers: read('offers'),
+  sources: read('sources'),
+  fx: read('fx'),
+} as Catalog;
+const usage = { ...defaultUsage, currency: 'USD' as const };
+const official = (name: string, mode = 'standard') =>
+  data.offers.find(
+    (o) => o.modelId === name && o.channel === 'official' && o.mode === mode,
+  )!;
+const sonnet = official('anthropic/claude-sonnet-5');
+await test('ordinary input and billable output count once', () =>
+  assert.equal(estimate(sonnet, usage).total, 12));
+await test('four token classes are independent, including 1h cache', () => {
+  assert.deepEqual(
+    estimate(sonnet, {
+      ...usage,
+      input: 2,
+      output: 3,
+      cacheRead: 4,
+      cacheWrite: 5,
+    }).parts,
+    { input: 4, output: 30, cacheRead: 0.8, cacheWrite: 12.5 },
+  );
+  assert.equal(
+    estimate(sonnet, {
+      ...usage,
+      input: 0,
+      output: 0,
+      cacheWrite: 1,
+      cacheDuration: '1h',
+    }).total,
+    4,
+  );
+});
+await test('long context is based on one request, with exact boundaries', () => {
+  const o = official('openai/gpt-6-astra');
+  assert.equal(
+    estimate(o, { ...usage, input: 100, promptTokens: 272000 }).total,
+    1050,
+  );
+  assert.equal(estimate(o, { ...usage, promptTokens: 272001 }).total, 95);
+  const grok = official('x-ai/grok-4.6');
+  assert.equal(selectTier(grok, 199999)?.input, 2);
+  assert.equal(selectTier(grok, 200000)?.input, 4);
+  const qwen = official('qwen/qwen3.7-plus');
+  assert.equal(selectTier(qwen, 256000)?.input, 1.6);
+  assert.equal(selectTier(qwen, 256001)?.input, 4.8);
+  const gemini = official('google/gemini-3.1-pro-preview');
+  assert.equal(selectTier(gemini, 200000)?.output, 12);
+  assert.equal(selectTier(gemini, 200001)?.output, 18);
+  const minimax = official('minimax/minimax-m3');
+  assert.equal(selectTier(minimax, 512000)?.input, 0.3);
+  assert.equal(selectTier(minimax, 512001)?.input, 0.6);
+});
+await test('zero use does not require unused cache prices; unknown used prices block estimates', () => {
+  const o = official('qwen/qwen3.8-flash');
+  assert.equal(estimate(o, { ...usage, input: 0, output: 0 }).total, 0);
+  assert.equal(estimate(o, { ...usage, cacheRead: 1 }).total, null);
+  assert.equal(estimate(o, { ...usage, cacheWrite: 1 }).total, null);
+  assert.equal(
+    estimate(sonnet, { ...usage, cacheWrite: 0, cacheDuration: '1h' }).total,
+    12,
+  );
+});
+await test('unknown tiers and model limits never silently use cheaper rates', () => {
+  assert.equal(estimate({ ...sonnet, maxInput: 100 }, usage).total, null);
+  assert.equal(
+    estimate({ ...sonnet, tiers: [{ ...sonnet.tiers[0], upTo: 100 }] }, usage)
+      .total,
+    null,
+  );
+  assert.equal(
+    estimate(
+      { ...sonnet, cacheWriteUnverified: true },
+      { ...usage, cacheWrite: 1 },
+    ).total,
+    null,
+  );
+});
+await test('invalid, blank and enormous inputs do not produce a price', () => {
+  for (const bad of [-1, NaN, Infinity])
+    assert.equal(estimate(sonnet, { ...usage, input: bad }).total, null);
+  assert.equal(validUsage({ ...usage, promptTokens: 3.5 }), false);
+  assert.equal(validUsage({ ...usage, fx: 0 }), false);
+  assert.equal(
+    estimate(sonnet, { ...usage, output: Number.MAX_VALUE }).total,
+    null,
+  );
+});
+await test('FX conversion preserves original currency and reverses correctly', () => {
+  assert.equal(convert(2, 'USD', 'CNY', 7), 14);
+  assert.equal(convert(14, 'CNY', 'USD', 7), 2);
+  assert.equal(convert(2, 'USD', 'USD', 7), 2);
+  assert.equal(convert(null, 'USD', 'CNY', 7), null);
+  assert.equal(
+    estimate(sonnet, { ...usage, currency: 'CNY', fx: 7 }).total,
+    84,
+  );
+  assert.equal(data.fx.usdCny, data.fx.eurCny / data.fx.eurUsd);
+});
+await test('batch and offpeak remain explicit separate offers', () => {
+  assert.equal(
+    estimate(official('anthropic/claude-sonnet-5', 'batch'), usage).total,
+    6,
+  );
+  const regular = official('deepseek/deepseek-v4-flash-0731');
+  const valley = official('deepseek/deepseek-v4-flash-0731', 'offpeak');
+  assert.equal(
+    estimate(valley, usage).total,
+    estimate(regular, usage).total! / 2,
+  );
+  for (const mode of ['standard', 'batch', 'offpeak'] as const)
+    assert.ok(
+      buildRows(
+        data.offers,
+        data.models,
+        { ...defaultFilters, mode },
+        usage,
+      ).every((r) => r.offer.mode === mode),
+    );
+});
+await test('unverified costs and price sorts come last in both directions', () => {
+  const bad = {
+    ...sonnet,
+    id: 'unverified-test',
+    verified: false,
+    tiers: [{ ...sonnet.tiers[0], input: 0 }],
+  } as Offer;
+  assert.equal(estimate(bad, usage).total, null);
+  for (const direction of ['asc', 'desc'] as const) {
+    assert.ok(compareNullable(null, 0, direction) > 0);
+    for (const sort of ['input', 'cost'] as const)
+      assert.equal(
+        buildRows(
+          [bad, sonnet],
+          data.models,
+          { ...defaultFilters, sort, direction },
+          usage,
+        ).at(-1)?.offer.id,
+        bad.id,
+      );
+  }
+});
+await test('search, vendor, channel, capability and verification filters compose', () => {
+  const rows = buildRows(
+    data.offers,
+    data.models,
+    {
+      ...defaultFilters,
+      query: '  SoNnEt  ',
+      vendor: 'Anthropic',
+      channel: 'official',
+      feature: 'tools',
+      verifiedOnly: true,
+    },
+    usage,
+  );
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].model.id, 'anthropic/claude-sonnet-5');
+  assert.equal(
+    buildRows(
+      data.offers,
+      data.models,
+      { ...defaultFilters, query: 'does-not-exist-2048' },
+      usage,
+    ).length,
+    0,
+  );
+});
+await test('model view deduplicates and sorts its displayed reference context', () => {
+  const filters = {
+    ...defaultFilters,
+    sort: 'context' as const,
+    direction: 'desc' as const,
+  };
+  const rows = buildModelRows(
+    buildRows(data.offers, data.models, filters, usage),
+    filters,
+  );
+  assert.equal(new Set(rows.map((r) => r.model.id)).size, rows.length);
+  for (let i = 1; i < rows.length; i++)
+    assert.ok(
+      compareNullable(
+        rows[i - 1].model.context,
+        rows[i].model.context,
+        'desc',
+      ) <= 0,
+    );
+});
+await test('snapshot sources, IDs and tier ranges are valid', () => {
+  const sourceIds = new Set(data.sources.map((s) => s.id));
+  const modelIds = new Set(data.models.map((m) => m.id));
+  assert.equal(modelIds.size, data.models.length);
+  assert.equal(new Set(data.offers.map((o) => o.id)).size, data.offers.length);
+  assert.equal(new Set(data.models.map((m) => m.vendor)).size, 10);
+  for (const s of data.sources) {
+    assert.match(s.url, /^https:\/\//);
+    assert.equal(s.checkedAt, data.snapshotDate);
+  }
+  for (const m of data.models) {
+    assert.ok(m.sourceIds.length > 0);
+    m.sourceIds.forEach((id) => assert.ok(sourceIds.has(id)));
+    if (m.benchmark) assert.match(m.benchmark.version, /4\.2/);
+  }
+  for (const o of data.offers) {
+    assert.ok(modelIds.has(o.modelId));
+    assert.ok(o.sourceIds.length > 0);
+    o.sourceIds.forEach((id) => assert.ok(sourceIds.has(id)));
+    assert.ok(['USD', 'CNY'].includes(o.currency));
+    for (let i = 0; i < o.tiers.length; i++) {
+      const t = o.tiers[i];
+      if (i) assert.equal(t.from, o.tiers[i - 1].upTo! + 1);
+      for (const k of [
+        'input',
+        'output',
+        'cacheRead',
+        'cacheWrite',
+        'cacheWrite1h',
+      ] as const)
+        assert.ok(t[k] === null || (Number.isFinite(t[k]) && t[k]! >= 0), o.id);
+    }
+  }
+});
+
+await test('calculator selects an exact model and route instead of the overall free model', () => {
+  const rows = buildRows(data.offers, data.models, defaultFilters, usage);
+  assert.equal(pickCalculatorRow(rows, 'auto')?.estimate.total, 0);
+  const sol = official('openai/gpt-5.6-sol');
+  assert.equal(
+    pickCalculatorRow(rows, sol.modelId, calculatorRouteKey(sol))?.estimate
+      .total,
+    24,
+  );
+  assert.equal(pickCalculatorRow(rows, sol.modelId)?.model.id, sol.modelId);
+  assert.equal(
+    pickCalculatorRow(rows, sonnet.modelId, calculatorRouteKey(sol)),
+    null,
+  );
+  const double = buildRows(data.offers, data.models, defaultFilters, {
+    ...usage,
+    output: 2,
+  });
+  assert.equal(
+    pickCalculatorRow(double, sol.modelId, calculatorRouteKey(sol))?.estimate
+      .total,
+    44,
+  );
+});
+await test('calculator preserves the chosen channel across billing modes and does not substitute missing quotes', () => {
+  const batch = buildRows(
+    data.offers,
+    data.models,
+    { ...defaultFilters, mode: 'batch' },
+    usage,
+  );
+  const route = calculatorRouteKey(sonnet);
+  assert.equal(
+    pickCalculatorRow(batch, sonnet.modelId, route)?.estimate.total,
+    6,
+  );
+  const grok = official('x-ai/grok-4.6');
+  assert.equal(
+    pickCalculatorRow(batch, grok.modelId, calculatorRouteKey(grok)),
+    null,
+  );
+  const missing = buildRows(
+    data.offers,
+    data.models,
+    defaultFilters,
+    usage,
+  ).find((r) => r.offer.channel === 'azure')!;
+  assert.equal(
+    pickCalculatorRow(
+      [missing],
+      missing.model.id,
+      calculatorRouteKey(missing.offer),
+    )?.estimate.total,
+    null,
+  );
+  assert.equal(pickCalculatorRow([missing], 'auto'), null);
+});
+
+await test('comparison requires 2–4 distinct catalog models', () => {
+  const ids = data.models.slice(0, 4).map((m) => m.id);
+  assert.equal(validComparison(ids, data.models), true);
+  assert.equal(validComparison(ids.slice(0, 2), data.models), true);
+  for (const invalid of [
+    [],
+    [ids[0]],
+    [ids[0], ids[0]],
+    [...ids, data.models[4].id],
+    [ids[0], 'missing/model'],
+  ])
+    assert.equal(validComparison(invalid, data.models), false);
+});
+await test('comparison keeps exact channel, region and upstream across modes', () => {
+  for (const model of data.models) {
+    const routes = comparisonRoutes(data.offers, model.id);
+    assert.equal(new Set(routes.map(calculatorRouteKey)).size, routes.length);
+    if (routes.some((o) => o.channel === 'official'))
+      assert.equal(routes[0].channel, 'official');
+    for (const route of routes) {
+      for (const mode of ['standard', 'batch', 'offpeak'] as const) {
+        const result = comparisonOffer(
+          data.offers,
+          model.id,
+          calculatorRouteKey(route),
+          mode,
+        );
+        if (result) {
+          assert.equal(result.modelId, model.id);
+          assert.equal(result.mode, mode);
+          assert.equal(calculatorRouteKey(result), calculatorRouteKey(route));
+        }
+      }
+    }
+  }
+  const regular = comparisonOffer(
+    data.offers,
+    sonnet.modelId,
+    calculatorRouteKey(sonnet),
+    'standard',
+  )!;
+  const batch = comparisonOffer(
+    data.offers,
+    sonnet.modelId,
+    calculatorRouteKey(sonnet),
+    'batch',
+  )!;
+  assert.equal(estimate(regular, usage).total, 12);
+  assert.equal(estimate(batch, usage).total, 6);
+  assert.equal(
+    comparisonOffer(
+      data.offers,
+      sonnet.modelId,
+      calculatorRouteKey(sonnet),
+      'offpeak',
+    ),
+    null,
+  );
+  assert.equal(
+    comparisonOffer(data.offers, sonnet.modelId, 'missing-route', 'standard'),
+    null,
+  );
+});
+await test('comparison never mixes assessment versions or fallback models', () => {
+  const model = data.models.find((m) => m.benchmark?.eligible)!;
+  assert.ok(comparableBenchmark(model));
+  assert.equal(
+    comparableBenchmark({
+      ...model,
+      benchmark: { ...model.benchmark!, version: 'AA Intelligence Index v5' },
+    }),
+    null,
+  );
+  assert.equal(
+    comparableBenchmark({
+      ...model,
+      benchmark: { ...model.benchmark!, eligible: false },
+    }),
+    null,
+  );
+  assert.equal(comparableBenchmark({ ...model, benchmark: null }), null);
+});
+await test('difference filter distinguishes free, missing and unsupported values', () => {
+  assert.equal(hasDifference([null, undefined, null]), false);
+  assert.equal(hasDifference([0, null]), true);
+  assert.equal(hasDifference([false, null]), true);
+  assert.equal(hasDifference([0, 0, 0]), false);
+  assert.equal(hasDifference([['same note'], ['same note']]), false);
+  assert.equal(hasDifference([['one condition'], ['another condition']]), true);
+});
+await test('channel shortcuts use evidenced HTTPS destinations and human OpenRouter pages', () => {
+  for (const offer of data.offers) {
+    const destination = channelDestination(offer, data.sources);
+    assert.ok(destination);
+    assert.equal(new URL(destination.url).protocol, 'https:');
+    if (offer.channel === 'openrouter') {
+      assert.equal(new URL(destination.url).hostname, 'openrouter.ai');
+      assert.equal(destination.url.includes('/api/v1/'), false);
+      assert.equal(destination.url.endsWith('/endpoints'), false);
+    } else
+      assert.ok(
+        offer.sourceIds.some(
+          (id) =>
+            data.sources.find((s) => s.id === id)?.url === destination.url,
+        ),
+      );
+  }
+  assert.equal(
+    channelDestination({ ...sonnet, sourceIds: [] }, data.sources),
+    null,
+  );
+});

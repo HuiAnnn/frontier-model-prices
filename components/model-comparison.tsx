@@ -348,7 +348,7 @@ export function ModelComparison({
       {
         id: 'benchmarks',
         title: '公开评测',
-        note: '统一 AA v4.2 · 推理设置各异，不代表同等推理预算；速度不是渠道承诺',
+        note: `统一 ${BENCHMARK_VERSION} · 推理设置各异，不代表同等推理预算；速度不是渠道承诺`,
         rows: [
           row('AA 智能指数', (c) =>
             datum(

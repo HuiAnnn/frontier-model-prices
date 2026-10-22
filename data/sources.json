@@ -1,410 +1,1282 @@
 [
   {
     "id": "openai",
-    "title": "OpenAI API 定价",
+    "title": "OpenAI API pricing",
     "url": "https://developers.openai.com/api/docs/pricing",
-    "checkedAt": "2026-09-05",
-    "kind": "官方定价",
-    "note": ""
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "重新读取官方 Markdown 完整 Standard / Batch 短长上下文表；USD/百万 Token，默认端点；12h 缓存写入不映射成 1h。"
+  },
+  {
+    "id": "openai-cache",
+    "title": "OpenAI prompt caching",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "核验 30m/12h 缓存生命周期、写入总费率与 GPT-6.1 Sol 5% 缓存读取。"
+  },
+  {
+    "id": "openai-reasoning",
+    "title": "OpenAI reasoning tokens",
+    "url": "https://developers.openai.com/api/docs/guides/reasoning",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "核验思考 Token 按输出计费。"
   },
   {
     "id": "claude",
-    "title": "Claude API 定价",
+    "title": "Claude API pricing",
     "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "checkedAt": "2026-09-05",
-    "kind": "官方定价",
-    "note": ""
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "核验第一方全球端点 Standard / Batch；Haiku 5.5 的 100K 输入阶梯；USD/百万 Token。"
+  },
+  {
+    "id": "claude-models",
+    "title": "Claude models overview",
+    "url": "https://platform.claude.com/docs/en/models/overview",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "核验当前模型、API ID、上下文、输出及功能。"
+  },
+  {
+    "id": "claude-structured",
+    "title": "Claude structured outputs",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "Compatibility 列表含 Fable5.1、Opus5/5.5、Sonnet5/5.5、Haiku4.5/5.5。"
+  },
+  {
+    "id": "claude-thinking",
+    "title": "Claude thinking",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "思考 Token 计入输出费用与 max_tokens。"
+  },
+  {
+    "id": "claude-cache",
+    "title": "Claude prompt caching",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "核验 5m/1h 缓存费用，缓存倍率可叠加 Batch 折扣。"
   },
   {
     "id": "google",
-    "title": "Gemini Developer API 定价",
+    "title": "Gemini Developer API pricing",
     "url": "https://ai.google.dev/gemini-api/docs/pricing",
-    "checkedAt": "2026-09-05",
-    "kind": "官方定价",
-    "note": ""
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "重新核验付费 Standard/Batch；Argon 优惠至2026-11-30；3.8 Flash 优惠至2026-12-31；包含缓存存储价格。"
+  },
+  {
+    "id": "google-cache",
+    "title": "Gemini context caching",
+    "url": "https://ai.google.dev/gemini-api/docs/caching",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "Interactions 与 Gemini4Argon 仅支持隐式缓存。"
+  },
+  {
+    "id": "google-cache-generate",
+    "title": "Gemini generateContent explicit cache",
+    "url": "https://ai.google.dev/gemini-api/docs/generate-content/caching",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "核验 Gemini3/2.5 显式缓存与默认1小时 TTL。"
+  },
+  {
+    "id": "google-long-decode",
+    "title": "Gemini long decode",
+    "url": "https://ai.google.dev/gemini-api/docs/long-decode",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "Argon 常规同步输出上限65,536；long decode 可提高输出上限，但仍与输入共享统一窗口。"
   },
   {
     "id": "grok",
-    "title": "xAI API 定价",
+    "title": "xAI API pricing",
     "url": "https://docs.x.ai/developers/pricing",
-    "checkedAt": "2026-09-05",
-    "kind": "官方定价",
-    "note": ""
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "读取官方 Markdown：USD/百万 Token；普通 api.x.ai 端点；>=200K 的整请求高阶梯；4.3/4.6/4.7 Batch 全Token类别八折。"
+  },
+  {
+    "id": "grok-cache",
+    "title": "xAI cache best practices",
+    "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/best-practices",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "缓存可因负载或重启随时驱逐；无保证 TTL。"
+  },
+  {
+    "id": "grok-reasoning",
+    "title": "xAI reasoning",
+    "url": "https://docs.x.ai/developers/model-capabilities/text/reasoning",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "推理 Token 计入总用量。"
+  },
+  {
+    "id": "openai-gpt-6-astra",
+    "title": "GPT-6 Astra official model",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新读取官方型号 Markdown：价格、上限、功能、API ID。"
+  },
+  {
+    "id": "openai-gpt-5.6-sol",
+    "title": "GPT-5.6 Sol official model",
+    "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新读取官方型号 Markdown：价格、上限、功能、API ID。"
+  },
+  {
+    "id": "openai-gpt-5.6-terra",
+    "title": "GPT-5.6 Terra official model",
+    "url": "https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新读取官方型号 Markdown：价格、上限、功能、API ID。"
+  },
+  {
+    "id": "openai-gpt-5.6-luna",
+    "title": "GPT-5.6 Luna official model",
+    "url": "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新读取官方型号 Markdown：价格、上限、功能、API ID。"
+  },
+  {
+    "id": "claude-fable-5-1",
+    "title": "Claude Fable 5.1 official model",
+    "url": "https://platform.claude.com/docs/en/models/fable-5-1/overview",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新核验型号、生命周期、API ID、上限及报价。"
+  },
+  {
+    "id": "claude-opus-5",
+    "title": "Claude Opus 5 official model",
+    "url": "https://platform.claude.com/docs/en/models/opus-5/overview",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新核验型号、生命周期、API ID、上限及报价。"
+  },
+  {
+    "id": "claude-sonnet-5",
+    "title": "Claude Sonnet 5 official model",
+    "url": "https://platform.claude.com/docs/en/models/sonnet-5/overview",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新核验型号、生命周期、API ID、上限及报价。"
+  },
+  {
+    "id": "claude-haiku-4-5",
+    "title": "Claude Haiku 4.5 official model",
+    "url": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新核验型号、生命周期、API ID、上限及报价。"
+  },
+  {
+    "id": "google-gemini-3.1-pro-preview",
+    "title": "Gemini 3.1 Pro Preview official model",
+    "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-pro-preview",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "核验模型代码、输入输出限制、功能及消费模式。"
+  },
+  {
+    "id": "google-gemini-3.8-flash",
+    "title": "Gemini 3.8 Flash official model",
+    "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "核验模型代码、输入输出限制、功能及消费模式。"
+  },
+  {
+    "id": "google-gemini-3.5-flash-lite",
+    "title": "Gemini 3.5 Flash-Lite official model",
+    "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "核验模型代码、输入输出限制、功能及消费模式。"
+  },
+  {
+    "id": "grok-grok-4.6",
+    "title": "Grok 4.6 official model",
+    "url": "https://docs.x.ai/developers/models/grok-4.6",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次读取官方 Markdown：上下文、API ID、阶梯、Batch 支持；未列明独立最大输出限制。"
+  },
+  {
+    "id": "grok-grok-4.3",
+    "title": "Grok 4.3 official model",
+    "url": "https://docs.x.ai/developers/models/grok-4.3",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次读取官方 Markdown：上下文、API ID、阶梯、Batch 支持；未列明独立最大输出限制。"
+  },
+  {
+    "id": "grok-grok-build-0.1",
+    "title": "Grok Build 0.1 official model",
+    "url": "https://docs.x.ai/developers/models/grok-build-0.1",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次读取官方 Markdown：上下文、API ID、阶梯、Batch 支持；未列明独立最大输出限制。"
+  },
+  {
+    "id": "openai-gpt-6.1-sol",
+    "title": "GPT-6.1 Sol official model",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新读取官方型号 Markdown：价格、上限、功能、API ID。"
+  },
+  {
+    "id": "openai-gpt-6-luna",
+    "title": "GPT-6 Luna official model",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新读取官方型号 Markdown：价格、上限、功能、API ID。"
+  },
+  {
+    "id": "claude-opus-5-5",
+    "title": "Claude Opus 5.5 official model",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新核验型号、生命周期、API ID、上限及报价。"
+  },
+  {
+    "id": "claude-sonnet-5-5",
+    "title": "Claude Sonnet 5.5 official model",
+    "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新核验型号、生命周期、API ID、上限及报价。"
+  },
+  {
+    "id": "claude-haiku-5-5",
+    "title": "Claude Haiku 5.5 official model",
+    "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次重新核验型号、生命周期、API ID、上限及报价。"
+  },
+  {
+    "id": "google-gemini-4-argon",
+    "title": "Gemini 4 Argon official model",
+    "url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "核验模型代码、输入输出限制、功能及消费模式。"
+  },
+  {
+    "id": "grok-grok-4.7",
+    "title": "Grok 4.7 official model",
+    "url": "https://docs.x.ai/developers/models/grok-4.7",
+    "checkedAt": "2026-10-22",
+    "kind": "official",
+    "note": "本次读取官方 Markdown：上下文、API ID、阶梯、Batch 支持；未列明独立最大输出限制。"
   },
   {
     "id": "deepseek",
     "title": "DeepSeek 模型与价格",
     "url": "https://api-docs.deepseek.com/quick_start/pricing/",
-    "checkedAt": "2026-09-05",
+    "checkedAt": "2026-10-22",
     "kind": "官方定价",
-    "note": ""
+    "note": "核验当前Flash精确版本1017、Pro0813、峰谷价与中国公众假日例外，Search/Fetch收费计划。"
+  },
+  {
+    "id": "deepseek-api",
+    "title": "DeepSeek Chat Completions API",
+    "url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "max_tokens 明确 384K=393216；reasoning_tokens 属于 completion_tokens 明细。"
+  },
+  {
+    "id": "deepseek-context",
+    "title": "DeepSeek 官方集成规格",
+    "url": "https://api-docs.deepseek.com/quick_start/agent_integrations/codex/",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "官方模型配置列出 deepseek-flash、deepseek-v4-pro 的 context_window 均为1048576。"
+  },
+  {
+    "id": "deepseek-cache",
+    "title": "DeepSeek 上下文缓存",
+    "url": "https://api-docs.deepseek.com/guides/kv_cache/",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "自动尽力缓存；闲置数小时至数天后清理，没有保证 TTL。"
   },
   {
     "id": "qwen",
     "title": "阿里云百炼模型价格",
     "url": "https://help.aliyun.com/zh/model-studio/model-pricing",
-    "checkedAt": "2026-09-05",
+    "checkedAt": "2026-10-22",
     "kind": "官方定价",
-    "note": ""
+    "note": "核验人民币/百万Token、北京与新加坡价、Plus限时8折未披露截止、OmniFlash非实时价格。"
   },
   {
-    "id": "zai",
-    "title": "Z.AI 国际站定价",
-    "url": "https://docs.z.ai/guides/overview/pricing",
-    "checkedAt": "2026-09-05",
-    "kind": "官方定价",
-    "note": ""
+    "id": "qwen3-8-max",
+    "title": "Qwen3.8 Max 官方模型详情",
+    "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-max",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "规格、缓存单价、固定快照、批量与地域信息。"
   },
   {
-    "id": "kimi",
-    "title": "Kimi K3 中国站定价",
-    "url": "https://www.kimi.com/news/kimi-k3",
-    "checkedAt": "2026-09-05",
-    "kind": "官方定价",
-    "note": ""
+    "id": "qwen3-8-flash",
+    "title": "Qwen3.8 Flash 官方模型详情",
+    "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-flash",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "规格、缓存单价、固定快照、批量与地域信息。"
   },
   {
-    "id": "kimi-int",
-    "title": "Kimi K3 国际站定价",
-    "url": "https://www.kimi.ai/resources/kimi-k3-pricing",
-    "checkedAt": "2026-09-05",
-    "kind": "官方定价",
-    "note": ""
+    "id": "qwen3-7-plus",
+    "title": "Qwen3.7 Plus 官方模型详情",
+    "url": "https://help.aliyun.com/zh/model-studio/qwen3-7-plus",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "规格、缓存单价、固定快照、批量与地域信息。"
   },
   {
-    "id": "kimi-code",
-    "title": "Kimi K2.7 Code 定价",
-    "url": "https://platform.kimi.com/docs/pricing/chat-k27-code.md",
-    "checkedAt": "2026-09-05",
-    "kind": "官方定价",
-    "note": ""
+    "id": "qwen3-7-flash",
+    "title": "Qwen3.7 Flash 官方模型详情",
+    "url": "https://help.aliyun.com/zh/model-studio/qwen3-7-flash",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "规格、缓存单价、固定快照、批量与地域信息。"
   },
   {
-    "id": "kimi-k26",
-    "title": "Kimi K2.6 定价",
-    "url": "https://platform.kimi.com/docs/pricing/chat-k26.md",
-    "checkedAt": "2026-09-05",
-    "kind": "官方定价",
-    "note": ""
+    "id": "qwen-cache",
+    "title": "百炼显式与隐式缓存",
+    "url": "https://help.aliyun.com/zh/model-studio/context-cache",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "显式TTL5分钟，最少1024 tokens；隐式不保证命中，清理周期动态；具体价格优先模型详情。"
   },
   {
-    "id": "mini",
-    "title": "MiniMax 国际站定价",
-    "url": "https://platform.minimax.io/docs/guides/pricing-paygo",
-    "checkedAt": "2026-09-05",
-    "kind": "官方定价",
-    "note": ""
-  },
-  {
-    "id": "mini-spec",
-    "title": "MiniMax 模型规格",
-    "url": "https://platform.minimax.io/docs/api-reference/api-overview",
-    "checkedAt": "2026-09-05",
-    "kind": "官方规格",
-    "note": ""
+    "id": "qwen-batch",
+    "title": "百炼 Batch File API",
+    "url": "https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "已明确支持qwen3.8-flash，旧冲突消除；Batch File半价、上下文256000、不与缓存折扣叠加。"
   },
   {
     "id": "doubao",
-    "title": "火山方舟公开产品价目",
-    "url": "https://www.volcengine.com/product/ark",
-    "checkedAt": "2026-09-05",
-    "kind": "官方检索快照",
-    "note": "完整页面需 JavaScript；当前引用官方页面公开检索快照，具体接入点和计费档位待核验。"
+    "title": "火山方舟模型价格",
+    "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-pricing.md",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "2026-10-22实读官方Markdown；常规、低优、低延迟与Batch分表，新增Seed 2.1 Lite非音频价格。低优/低延迟未纳入standard。"
+  },
+  {
+    "id": "doubao-models",
+    "title": "火山方舟模型目录",
+    "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-list.md",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "实读精确版本ID、能力、容量与限流；Turbo 260628仍列推荐API型号；k换算未明确，数值容量留空。"
+  },
+  {
+    "id": "doubao-evolving",
+    "title": "Seed Evolving 最新模型",
+    "url": "https://ark.volcengine.com/region:cn-beijing/docs/latest-model.md",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "当前最新更新段落仍标版本2026/09/09，统一滚动ID并非固定快照。"
+  },
+  {
+    "id": "doubao-cache",
+    "title": "火山方舟上下文缓存",
+    "url": "https://ark.volcengine.com/region:cn-beijing/docs/context-cache.md",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "隐式缓存存储免费；显式 expire_at 最大7天，不自动续期；存储不足自然小时按1小时；写入按新输入计费。"
+  },
+  {
+    "id": "doubao-thinking",
+    "title": "火山方舟深度思考",
+    "url": "https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking.md",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "reasoning_tokens 为原始思考token；即使仅返回摘要也按原始思考内容计费。"
+  },
+  {
+    "id": "doubao-billing",
+    "title": "火山方舟模型服务计费",
+    "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-service-pricing.md",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "模型调用按token后付费；缓存存储按小时出账。"
+  },
+  {
+    "id": "or-models",
+    "title": "OpenRouter 当前模型目录",
+    "url": "https://openrouter.ai/api/v1/models",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "同型号服务变体合并，规格以具体上游为准。"
+  },
+  {
+    "id": "qwen3-8-omni-flash",
+    "title": "Qwen3.8 OmniFlash 官方模型详情",
+    "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-omni-flash",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "核验非实时API ID、文本输出、工具与思考支持、1M上下文及输入/输出限制；未在此页核验结构化输出。"
+  },
+  {
+    "id": "zai",
+    "title": "Z.AI 国际站 API 定价",
+    "url": "https://docs.z.ai/guides/overview/pricing",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "Flash 活动价已结束；缓存存储仍标限时免费。"
+  },
+  {
+    "id": "big-pricing",
+    "title": "智谱中国站 API 定价",
+    "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "已读取官方 Markdown 版本。"
+  },
+  {
+    "id": "big-models",
+    "title": "智谱官方模型规格",
+    "url": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "big-glm47",
+    "title": "GLM-4.7-Flash 官方规格",
+    "url": "https://docs.bigmodel.cn/cn/guide/models/free/glm-4.7-flash",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "zai-glm53",
+    "title": "GLM-5.3 官方规格",
+    "url": "https://docs.z.ai/guides/llm/glm-5.3",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "zai-flash53",
+    "title": "GLM-5.3 Flash / FlashX 官方规格",
+    "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "zai-api",
+    "title": "Z.AI Chat Completion 参数",
+    "url": "https://docs.z.ai/api-reference/llm/chat-completion",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "max_tokens 最大 131072；模型页上下文标注为 1M/200K。"
+  },
+  {
+    "id": "zai-faq",
+    "title": "Z.AI 缓存与充值 FAQ",
+    "url": "https://docs.z.ai/help/faq",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "big-cache",
+    "title": "智谱上下文缓存",
+    "url": "https://docs.bigmodel.cn/cn/guide/capabilities/cache",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "big-batch",
+    "title": "智谱 Batch API",
+    "url": "https://docs.bigmodel.cn/cn/guide/tools/batch",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "列出通用五折说明，但未明确本次 GLM-5.3/Flash/FlashX 的支持清单；未生成这些型号的批量报价。"
+  },
+  {
+    "id": "kimi-pricing-cn",
+    "title": "Kimi 中国站 API 定价",
+    "url": "https://platform.kimi.com/docs/pricing/chat",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "已读取官方HTML内DocTable的columns/rows；正文提取会遗漏动态表格。金额均每1,000,000 Token，国际不含适用税。"
+  },
+  {
+    "id": "kimi-pricing-int",
+    "title": "Kimi 国际站 API 定价",
+    "url": "https://platform.kimi.ai/docs/pricing/chat",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "已读取官方HTML内DocTable的columns/rows；正文提取会遗漏动态表格。金额均每1,000,000 Token，国际不含适用税。"
+  },
+  {
+    "id": "kimi-batch-cn",
+    "title": "Kimi 中国站 Batch 定价",
+    "url": "https://platform.kimi.com/docs/pricing/batch",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "已读取官方HTML内DocTable的columns/rows；正文提取会遗漏动态表格。金额均每1,000,000 Token，国际不含适用税。"
+  },
+  {
+    "id": "kimi-batch-int",
+    "title": "Kimi 国际站 Batch 定价",
+    "url": "https://platform.kimi.ai/docs/pricing/batch",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "已读取官方HTML内DocTable的columns/rows；正文提取会遗漏动态表格。金额均每1,000,000 Token，国际不含适用税。"
+  },
+  {
+    "id": "kimi-models",
+    "title": "Kimi 当前模型列表",
+    "url": "https://platform.kimi.com/docs/models",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "K2.5、Moonshot v1 已于 2026-08-31 下线。"
+  },
+  {
+    "id": "kimi-k3-spec",
+    "title": "Kimi K3 规格",
+    "url": "https://platform.kimi.com/docs/guide/kimi-k3-quickstart",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "kimi-k27-spec",
+    "title": "Kimi K2.7 Code 与高速版规格",
+    "url": "https://platform.kimi.com/docs/guide/kimi-k2-7-code-quickstart",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "kimi-k26-spec",
+    "title": "Kimi K2.6 规格",
+    "url": "https://platform.kimi.com/docs/guide/kimi-k2-6-quickstart",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "kimi-api",
+    "title": "Kimi Chat Completions 参数",
+    "url": "https://platform.kimi.com/docs/api/chat",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "当前API说明K3输出最大1,048,576；输入加输出预算超窗口时自动调低生成上限。"
+  },
+  {
+    "id": "kimi-format",
+    "title": "Kimi JSON Mode 与 JSON Schema",
+    "url": "https://platform.kimi.com/docs/guide/response_format",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "区分 json_object 与 json_schema；K2.6 对复杂 Schema 存在限制。"
+  },
+  {
+    "id": "kimi-thinking",
+    "title": "Kimi 思考 Token 计费",
+    "url": "https://platform.kimi.com/docs/guide/use-thinking-models",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "kimi-cache",
+    "title": "Kimi 自动上下文缓存",
+    "url": "https://platform.kimi.com/docs/guide/context-caching",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "K3 5m与1h缓存写入费/TTL；官方称计费拆分后总价不变，避免重复计算输入。"
+  },
+  {
+    "id": "mini",
+    "title": "MiniMax 国际站按量计费",
+    "url": "https://platform.minimax.io/docs/pricing/overview",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "按量API价格；M3.1 Flash与M3标准价，Priority单列且未纳入。M3 512k边界未明确进制。"
+  },
+  {
+    "id": "mini-cn",
+    "title": "MiniMax 中国站按量计费",
+    "url": "https://platform.minimax.cn/docs/pricing/overview",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "人民币每百万Token价格；M3永久五折，M3.1 Flash固定价，Priority未纳入。"
+  },
+  {
+    "id": "mini-gen",
+    "title": "MiniMax 文本模型与上下文",
+    "url": "https://platform.minimax.io/docs/guides/text-generation",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "当前支持列表只有M3.1 Flash和M3；不能从缓存旧型号说明推定M2.7仍有现行报价。"
+  },
+  {
+    "id": "mini-chat",
+    "title": "MiniMax Chat Completions API",
+    "url": "https://platform.minimax.io/docs/api-reference/text-chat-openai",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "M3最大524288；M2.x最大204800；均为输出参数上限。"
+  },
+  {
+    "id": "mini-messages",
+    "title": "MiniMax Messages API",
+    "url": "https://platform.minimax.io/docs/api-reference/text-chat-anthropic",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": ""
+  },
+  {
+    "id": "mini-cache",
+    "title": "MiniMax 隐式缓存",
+    "url": "https://platform.minimax.io/docs/api-reference/text-prompt-caching",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "适用输入至少512 tokens；M3长上下文阈值包含命中缓存输入。示例价格仍是旧价，实际单价采用 pricing-paygo。"
+  },
+  {
+    "id": "mini-cache-explicit",
+    "title": "MiniMax 显式缓存",
+    "url": "https://platform.minimax.io/docs/api-reference/text-prompt-caching",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "旧显式缓存URL已重定向为自动前缀缓存指南，旧1.25倍写入价不再视作当前依据。"
+  },
+  {
+    "id": "kimi-fees-cn",
+    "title": "Kimi 中国站附加功能计费",
+    "url": "https://www.kimi.com/help/kimi-api/api-pricing",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "联网搜索调用费独立于token消耗。"
+  },
+  {
+    "id": "kimi-fees-int",
+    "title": "Kimi 国际站附加功能计费",
+    "url": "https://www.kimi.ai/help/kimi-api/api-pricing",
+    "checkedAt": "2026-10-22",
+    "kind": "官方定价",
+    "note": "联网搜索调用费独立于token消耗。"
+  },
+  {
+    "id": "kimi-cache-int",
+    "title": "Kimi 国际站上下文缓存",
+    "url": "https://platform.kimi.ai/docs/guide/context-caching",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "K3输入$3、缓存读取$0.30、5m写入$3、1h写入$6每百万Token；不可重复计算写入输入。"
+  },
+  {
+    "id": "mini-release",
+    "title": "MiniMax 模型发布记录",
+    "url": "https://platform.minimax.io/docs/release-notes/models",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "2026-10-19发布M3.1 Flash；M2.7仅作为历史发布记录。"
+  },
+  {
+    "id": "mini-chat-cn",
+    "title": "MiniMax 中国站对话补全",
+    "url": "https://platform.minimax.cn/docs/api-reference/text-chat-openai",
+    "checkedAt": "2026-10-22",
+    "kind": "官方文档",
+    "note": "当前API枚举M3.1 Flash/M3；最大输出524288；Flash始终思考。"
+  },
+  {
+    "id": "or-fees",
+    "title": "OpenRouter 方案与费用",
+    "url": "https://openrouter.ai/pricing",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道定价",
+    "note": "Standard 平台费 5.5%；Business 8%；不包含在文本 Token 估算。"
+  },
+  {
+    "id": "or-policy",
+    "title": "OpenRouter 常见问题与数据政策",
+    "url": "https://openrouter.ai/docs/faq",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道政策",
+    "note": "内容日志由设置及上游政策决定，调用前检查所选路由条款。"
+  },
+  {
+    "id": "or:openai/gpt-6-astra",
+    "title": "OpenRouter · OpenAI: GPT-6 Astra 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-6-astra/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-5.6-sol",
+    "title": "OpenRouter · OpenAI: GPT-5.6 Sol 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-5.6-sol/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-5.6-terra",
+    "title": "OpenRouter · OpenAI: GPT-5.6 Terra 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-5.6-terra/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-5.6-luna",
+    "title": "OpenRouter · OpenAI: GPT-5.6 Luna 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-5.6-luna/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:anthropic/claude-fable-5.1",
+    "title": "OpenRouter · Anthropic: Claude Fable 5.1 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-fable-5.1/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:anthropic/claude-opus-5",
+    "title": "OpenRouter · Anthropic: Claude Opus 5 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-opus-5/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:anthropic/claude-sonnet-5",
+    "title": "OpenRouter · Anthropic: Claude Sonnet 5 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:anthropic/claude-haiku-4.5",
+    "title": "OpenRouter · Anthropic: Claude Haiku 4.5 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-haiku-4.5/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:google/gemini-3.1-pro-preview",
+    "title": "OpenRouter · Google: Gemini 3.1 Pro Preview 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/google/gemini-3.1-pro-preview/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:google/gemini-3.8-flash",
+    "title": "OpenRouter · Google: Gemini 3.8 Flash 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/google/gemini-3.8-flash/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:google/gemini-3.5-flash-lite",
+    "title": "OpenRouter · Google: Gemini 3.5 Flash Lite 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/google/gemini-3.5-flash-lite/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:x-ai/grok-4.6",
+    "title": "OpenRouter · SpaceXAI: Grok 4.6 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/x-ai/grok-4.6/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:x-ai/grok-4.3",
+    "title": "OpenRouter · SpaceXAI: Grok 4.3 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/x-ai/grok-4.3/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:x-ai/grok-build-0.1",
+    "title": "OpenRouter · SpaceXAI: Grok Build 0.1 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/x-ai/grok-build-0.1/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:deepseek/deepseek-v4-pro-0813",
+    "title": "OpenRouter · DeepSeek: DeepSeek V4 Pro 0813 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4-pro-0813/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:deepseek/deepseek-v4-flash-0731",
+    "title": "OpenRouter · DeepSeek: DeepSeek V4 Flash 0731 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4-flash-0731/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:deepseek/deepseek-v4-flash-vision-exp",
+    "title": "OpenRouter · DeepSeek: DeepSeek V4 Flash Vision Exp 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4-flash-vision-exp/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:qwen/qwen3.8-max-0902",
+    "title": "OpenRouter · Qwen: Qwen3.8 Max (0902) 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/qwen/qwen3.8-max-0902/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:qwen/qwen3.7-plus",
+    "title": "OpenRouter · Qwen: Qwen3.7 Plus 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/qwen/qwen3.7-plus/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:qwen/qwen3.8-flash",
+    "title": "OpenRouter · Qwen: Qwen3.8 Flash 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/qwen/qwen3.8-flash/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:z-ai/glm-5.3",
+    "title": "OpenRouter · Z.ai: GLM 5.3 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:z-ai/glm-5.3-flash",
+    "title": "OpenRouter · Z.ai: GLM 5.3 Flash 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:moonshotai/kimi-k3",
+    "title": "OpenRouter · MoonshotAI: Kimi K3 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:moonshotai/kimi-k2.7-code",
+    "title": "OpenRouter · MoonshotAI: Kimi K2.7 Code 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k2.7-code/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:moonshotai/kimi-k2.6",
+    "title": "OpenRouter · MoonshotAI: Kimi K2.6 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k2.6/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:minimax/minimax-m3",
+    "title": "OpenRouter · MiniMax: MiniMax M3 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/minimax/minimax-m3/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:minimax/minimax-m2.7",
+    "title": "OpenRouter · MiniMax: MiniMax M2.7 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/minimax/minimax-m2.7/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:z-ai/glm-5.3-flashx",
+    "title": "OpenRouter · Z.ai: GLM 5.3 FlashX 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flashx/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:deepseek/deepseek-v4.1-flash",
+    "title": "OpenRouter · DeepSeek: DeepSeek V4.1 Flash 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:qwen/qwen3.8-omni-flash",
+    "title": "OpenRouter · Qwen: Qwen3.8 Omni Flash 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/qwen/qwen3.8-omni-flash/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:google/gemini-4-argon:batch",
+    "title": "OpenRouter · Google: Gemini 4 Argon (batch) 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/google/gemini-4-argon:batch/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:z-ai/glm-4.7-flash",
+    "title": "OpenRouter · Z.ai: GLM 4.7 Flash 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/z-ai/glm-4.7-flash/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-6.1-sol",
+    "title": "OpenRouter · OpenAI: GPT-6.1 Sol 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-6.1-sol:batch",
+    "title": "OpenRouter · OpenAI: GPT-6.1 Sol (batch) 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol:batch/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:x-ai/grok-4.7",
+    "title": "OpenRouter · SpaceXAI: Grok 4.7 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/x-ai/grok-4.7/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:minimax/minimax-m3.1-flash:free",
+    "title": "OpenRouter · MiniMax: MiniMax M3.1 Flash (free) 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/minimax/minimax-m3.1-flash:free/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:z-ai/glm-5.3-prime",
+    "title": "OpenRouter · Z.ai: GLM 5.3 Prime 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-prime/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:anthropic/claude-haiku-5.5",
+    "title": "OpenRouter · Anthropic: Claude Haiku 5.5 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-haiku-5.5/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:anthropic/claude-opus-5.5",
+    "title": "OpenRouter · Anthropic: Claude Opus 5.5 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-opus-5.5/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-6-luna",
+    "title": "OpenRouter · OpenAI: GPT-6 Luna 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:deepseek/deepseek-v4.1-flash-1017",
+    "title": "OpenRouter · DeepSeek: DeepSeek V4.1 Flash 1017 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:qwen/qwen3.7-flash",
+    "title": "OpenRouter · Qwen: Qwen3.7 Flash 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/qwen/qwen3.7-flash/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-6-luna-pro:batch",
+    "title": "OpenRouter · OpenAI: GPT-6 Luna Pro (batch) 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-6-luna-pro:batch/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:anthropic/claude-sonnet-5.5:batch",
+    "title": "OpenRouter · Anthropic: Claude Sonnet 5.5 (batch) 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5:batch/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-6-luna-pro",
+    "title": "OpenRouter · OpenAI: GPT-6 Luna Pro 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-6-luna-pro/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:google/gemini-4-argon",
+    "title": "OpenRouter · Google: Gemini 4 Argon 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/google/gemini-4-argon/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:qwen/qwen3.8-max-prime",
+    "title": "OpenRouter · Qwen: Qwen3.8 Max Prime 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/qwen/qwen3.8-max-prime/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-6.1-sol-pro",
+    "title": "OpenRouter · OpenAI: GPT-6.1 Sol Pro 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol-pro/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:anthropic/claude-opus-5.5:batch",
+    "title": "OpenRouter · Anthropic: Claude Opus 5.5 (batch) 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-opus-5.5:batch/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-6.1-sol-pro:batch",
+    "title": "OpenRouter · OpenAI: GPT-6.1 Sol Pro (batch) 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol-pro:batch/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:openai/gpt-6-luna:batch",
+    "title": "OpenRouter · OpenAI: GPT-6 Luna (batch) 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/openai/gpt-6-luna:batch/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:anthropic/claude-haiku-5.5:batch",
+    "title": "OpenRouter · Anthropic: Claude Haiku 5.5 (batch) 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-haiku-5.5:batch/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:anthropic/claude-sonnet-5.5",
+    "title": "OpenRouter · Anthropic: Claude Sonnet 5.5 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints",
+    "checkedAt": "2026-10-22",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
   },
   {
     "id": "silicon",
     "title": "硅基流动模型价格",
     "url": "https://siliconflow.cn/pricing",
-    "checkedAt": "2026-09-05",
+    "checkedAt": "2026-10-22",
     "kind": "渠道定价",
     "note": ""
   },
   {
     "id": "vertex",
     "title": "Google Cloud Vertex AI / Agent Platform 定价",
-    "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-    "checkedAt": "2026-09-05",
+    "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing",
+    "checkedAt": "2026-10-22",
     "kind": "渠道定价",
-    "note": ""
+    "note": "Argon至2026-11-30、3.8 Flash至2026-12-31的促销通过50%额度返还实现。"
   },
   {
     "id": "azure",
-    "title": "Azure OpenAI 定价",
-    "url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/",
-    "checkedAt": "2026-09-05",
+    "title": "azure官方定价",
+    "url": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+    "checkedAt": "2026-10-22",
     "kind": "待核验",
-    "note": "公开页面金额返回占位符；未把其他渠道金额当作 Azure 直连价。"
+    "note": "公开页的当前主力型号仍显示$-占位符，地区直连价待核验。"
   },
   {
     "id": "bedrock",
-    "title": "Amazon Bedrock 定价",
+    "title": "bedrock官方定价",
     "url": "https://aws.amazon.com/bedrock/pricing/",
-    "checkedAt": "2026-09-05",
+    "checkedAt": "2026-10-22",
     "kind": "待核验",
-    "note": "动态价表未完整返回；Sonnet 5 检索快照存在已过期促销说明，暂不据此填金额。"
-  },
-  {
-    "id": "or-models",
-    "title": "OpenRouter 模型目录",
-    "url": "https://openrouter.ai/api/v1/models",
-    "checkedAt": "2026-09-05",
-    "kind": "公开接口",
-    "note": "目录规格为模型参考；每个路由的价格和上限单独读取。"
-  },
-  {
-    "id": "or-fees",
-    "title": "OpenRouter 平台费用",
-    "url": "https://openrouter.ai/docs/faq",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道规则",
-    "note": ""
-  },
-  {
-    "id": "aa",
-    "title": "Artificial Analysis Intelligence Index v4.2",
-    "url": "https://artificialanalysis.ai/models",
-    "checkedAt": "2026-09-05",
-    "kind": "独立评测",
-    "note": "公开页面结构化数据；评测配置不同，分数不代表任意渠道的实际表现。"
-  },
-  {
-    "id": "aa-method",
-    "title": "Artificial Analysis 评测方法",
-    "url": "https://artificialanalysis.ai/methodology",
-    "checkedAt": "2026-09-05",
-    "kind": "评测方法",
-    "note": ""
+    "note": "公开页未完整返回指定模型与地区数值，直连价待核验。"
   },
   {
     "id": "fx",
     "title": "欧洲央行外汇参考汇率",
-    "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
-    "checkedAt": "2026-09-05",
+    "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+    "checkedAt": "2026-10-22",
     "kind": "汇率",
-    "note": "2026-09-04：EUR/USD 1.1622；EUR/CNY 7.7994；交叉换算美元兑人民币。"
+    "note": "2026-10-21：EUR/USD 1.1234；EUR/CNY 7.4999；交叉换算美元兑人民币。"
   },
   {
-    "id": "or:openai/gpt-6-astra",
-    "title": "OpenRouter · GPT-6 Astra 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/openai/gpt-6-astra/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa",
+    "title": "Artificial Analysis Intelligence Index v4.3.2",
+    "url": "https://artificialanalysis.ai/models",
+    "checkedAt": "2026-10-22",
+    "kind": "独立评测",
+    "note": "仅比较v4.3.2；保留推理配置，默认回退配置不参与单模型排序。"
   },
   {
-    "id": "or:openai/gpt-5.6-sol",
-    "title": "OpenRouter · GPT-5.6 Sol 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/openai/gpt-5.6-sol/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa-method",
+    "title": "Artificial Analysis评测方法",
+    "url": "https://artificialanalysis.ai/methodology",
+    "checkedAt": "2026-10-22",
+    "kind": "评测方法",
+    "note": ""
   },
   {
-    "id": "or:openai/gpt-5.6-terra",
-    "title": "OpenRouter · GPT-5.6 Terra 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/openai/gpt-5.6-terra/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa:grok-4-6",
+    "title": "Artificial Analysis · Grok 4.6 (High)",
+    "url": "https://artificialanalysis.ai/models/grok-4-6",
+    "checkedAt": "2026-10-22",
+    "kind": "独立评测",
+    "note": ""
   },
   {
-    "id": "or:openai/gpt-5.6-luna",
-    "title": "OpenRouter · GPT-5.6 Luna 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/openai/gpt-5.6-luna/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa:minimax-m3",
+    "title": "Artificial Analysis · MiniMax-M3",
+    "url": "https://artificialanalysis.ai/models/minimax-m3",
+    "checkedAt": "2026-10-22",
+    "kind": "独立评测",
+    "note": ""
   },
   {
-    "id": "or:anthropic/claude-fable-5.1",
-    "title": "OpenRouter · Claude Fable 5.1 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-fable-5.1/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa:deepseek-v4-1-flash",
+    "title": "Artificial Analysis · DeepSeek V4.1 Flash (Max)",
+    "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+    "checkedAt": "2026-10-22",
+    "kind": "独立评测",
+    "note": ""
   },
   {
-    "id": "or:anthropic/claude-opus-5",
-    "title": "OpenRouter · Claude Opus 5 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-opus-5/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa:claude-opus-5",
+    "title": "Artificial Analysis · Claude Opus 5 (Max)",
+    "url": "https://artificialanalysis.ai/models/claude-opus-5",
+    "checkedAt": "2026-10-22",
+    "kind": "独立评测",
+    "note": ""
   },
   {
-    "id": "or:anthropic/claude-sonnet-5",
-    "title": "OpenRouter · Claude Sonnet 5 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa:gpt-5-6-terra",
+    "title": "Artificial Analysis · GPT-5.6 Terra (Max)",
+    "url": "https://artificialanalysis.ai/models/gpt-5-6-terra",
+    "checkedAt": "2026-10-22",
+    "kind": "独立评测",
+    "note": ""
   },
   {
-    "id": "or:anthropic/claude-haiku-4.5",
-    "title": "OpenRouter · Claude Haiku 4.5 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/anthropic/claude-haiku-4.5/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa:gpt-5-6-luna",
+    "title": "Artificial Analysis · GPT-5.6 Luna (Max)",
+    "url": "https://artificialanalysis.ai/models/gpt-5-6-luna",
+    "checkedAt": "2026-10-22",
+    "kind": "独立评测",
+    "note": ""
   },
   {
-    "id": "or:google/gemini-3.1-pro-preview",
-    "title": "OpenRouter · Gemini 3.1 Pro Preview 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/google/gemini-3.1-pro-preview/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa:gpt-5-6-sol",
+    "title": "Artificial Analysis · GPT-5.6 Sol (Max)",
+    "url": "https://artificialanalysis.ai/models/gpt-5-6-sol",
+    "checkedAt": "2026-10-22",
+    "kind": "独立评测",
+    "note": ""
   },
   {
-    "id": "or:google/gemini-3.8-flash",
-    "title": "OpenRouter · Gemini 3.8 Flash 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/google/gemini-3.8-flash/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa:deepseek-v4-pro",
+    "title": "Artificial Analysis · DeepSeek V4 Pro 0813 (Max)",
+    "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
+    "checkedAt": "2026-10-22",
+    "kind": "独立评测",
+    "note": ""
   },
   {
-    "id": "or:google/gemini-3.5-flash-lite",
-    "title": "OpenRouter · Gemini 3.5 Flash-Lite 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/google/gemini-3.5-flash-lite/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:x-ai/grok-4.6",
-    "title": "OpenRouter · Grok 4.6 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/x-ai/grok-4.6/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:x-ai/grok-4.3",
-    "title": "OpenRouter · Grok 4.3 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/x-ai/grok-4.3/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:x-ai/grok-build-0.1",
-    "title": "OpenRouter · Grok Build 0.1 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/x-ai/grok-build-0.1/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:deepseek/deepseek-v4-pro-0813",
-    "title": "OpenRouter · DeepSeek V4 Pro · 0813 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4-pro-0813/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:deepseek/deepseek-v4-flash-0731",
-    "title": "OpenRouter · DeepSeek V4 Flash · 0731 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4-flash-0731/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:deepseek/deepseek-v4-flash-vision-exp",
-    "title": "OpenRouter · DeepSeek V4 Flash Vision 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4-flash-vision-exp/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:qwen/qwen3.8-max-0902",
-    "title": "OpenRouter · Qwen3.8 Max · 0902 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/qwen/qwen3.8-max-0902/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:qwen/qwen3.7-plus",
-    "title": "OpenRouter · Qwen3.7 Plus 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/qwen/qwen3.7-plus/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:qwen/qwen3.8-flash",
-    "title": "OpenRouter · Qwen3.8 Flash 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/qwen/qwen3.8-flash/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:z-ai/glm-5.3",
-    "title": "OpenRouter · GLM-5.3 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:z-ai/glm-5.3-flash",
-    "title": "OpenRouter · GLM-5.3 Flash 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.3-flash/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:z-ai/glm-4.7-flash",
-    "title": "OpenRouter · GLM-4.7 Flash 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/z-ai/glm-4.7-flash/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:moonshotai/kimi-k3",
-    "title": "OpenRouter · Kimi K3 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:moonshotai/kimi-k2.7-code",
-    "title": "OpenRouter · Kimi K2.7 Code 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k2.7-code/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:moonshotai/kimi-k2.6",
-    "title": "OpenRouter · Kimi K2.6 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k2.6/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:minimax/minimax-m3",
-    "title": "OpenRouter · MiniMax M3 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/minimax/minimax-m3/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
-  },
-  {
-    "id": "or:minimax/minimax-m2.7",
-    "title": "OpenRouter · MiniMax M2.7 路由报价",
-    "url": "https://openrouter.ai/api/v1/models/minimax/minimax-m2.7/endpoints",
-    "checkedAt": "2026-09-05",
-    "kind": "渠道接口",
-    "note": "按指定上游路由报价；不是所有请求的保证成交价。"
+    "id": "aa:gemini-3-5-flash-lite",
+    "title": "Artificial Analysis · Gemini 3.5 Flash-Lite",
+    "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+    "checkedAt": "2026-10-22",
+    "kind": "独立评测",
+    "note": ""
   }
 ]

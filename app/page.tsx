@@ -88,6 +88,7 @@ import {
   validUsage,
 } from '@/lib/pricing';
 import type { Filters, SortKey, Usage } from '@/lib/pricing';
+import { BENCHMARK_VERSION, comparableBenchmark } from '@/lib/benchmarks';
 const vendors = [...new Set(catalog.models.map((m) => m.vendor))];
 const sortLabels: Record<SortKey, string> = {
   cost: '估算成本',
@@ -1269,63 +1270,63 @@ export default function Home() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {modelVisible.map((r) => (
-                      <TableRow key={r.model.id}>
-                        <TableCell>
-                          <ModelLabel
-                            model={r.model}
-                            onClick={() => setPanel(r.offer)}
-                          />
-                        </TableCell>
-                        <TableCell className="num">
-                          {formatTokens(r.model.context)}
-                        </TableCell>
-                        <TableCell className="num">
-                          {formatTokens(r.model.maxOutput)}
-                        </TableCell>
-                        <TableCell>
-                          <FeatureMark value={r.model.vision} />
-                        </TableCell>
-                        <TableCell>
-                          <FeatureMark value={r.model.tools} />
-                        </TableCell>
-                        <TableCell>
-                          <FeatureMark value={r.model.structured} />
-                        </TableCell>
-                        <TableCell className="num">
-                          <strong>
-                            {r.model.benchmark?.eligible
-                              ? r.model.benchmark.score.toFixed(1)
+                    {modelVisible.map((r) => {
+                      const benchmark = comparableBenchmark(r.model);
+                      return (
+                        <TableRow key={r.model.id}>
+                          <TableCell>
+                            <ModelLabel
+                              model={r.model}
+                              onClick={() => setPanel(r.offer)}
+                            />
+                          </TableCell>
+                          <TableCell className="num">
+                            {formatTokens(r.model.context)}
+                          </TableCell>
+                          <TableCell className="num">
+                            {formatTokens(r.model.maxOutput)}
+                          </TableCell>
+                          <TableCell>
+                            <FeatureMark value={r.model.vision} />
+                          </TableCell>
+                          <TableCell>
+                            <FeatureMark value={r.model.tools} />
+                          </TableCell>
+                          <TableCell>
+                            <FeatureMark value={r.model.structured} />
+                          </TableCell>
+                          <TableCell className="num">
+                            <strong>
+                              {benchmark ? benchmark.score.toFixed(1) : '—'}
+                            </strong>
+                            <small className="cost-note">
+                              {benchmark
+                                ? benchmark.setting
+                                    .replace(r.model.name, '')
+                                    .replace(/^[ ()]+|[ ()]+$/g, '')
+                                : r.model.benchmark
+                                  ? '评测配置不可比，见详情'
+                                  : '暂无同版评测'}
+                            </small>
+                          </TableCell>
+                          <TableCell className="num">
+                            {benchmark?.speed
+                              ? `${benchmark.speed.toFixed(1)} t/s`
                               : '—'}
-                          </strong>
-                          <small className="cost-note">
-                            {r.model.benchmark?.eligible
-                              ? r.model.benchmark.setting
-                                  .replace(r.model.name, '')
-                                  .replace(/^[ ()]+|[ ()]+$/g, '')
-                              : r.model.benchmark
-                                ? '含回退策略，见详情'
-                                : '暂无同版评测'}
-                          </small>
-                        </TableCell>
-                        <TableCell className="num">
-                          {r.model.benchmark?.eligible &&
-                          r.model.benchmark.speed
-                            ? `${r.model.benchmark.speed.toFixed(1)} t/s`
-                            : '—'}
-                        </TableCell>
-                        <TableCell>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label={`查看 ${r.model.name} 能力来源`}
-                            onClick={() => setPanel(r.offer)}
-                          >
-                            <ChevronRight size={17} />
-                          </Button>
-                        </TableCell>
-                      </TableRow>
-                    ))}
+                          </TableCell>
+                          <TableCell>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label={`查看 ${r.model.name} 能力来源`}
+                              onClick={() => setPanel(r.offer)}
+                            >
+                              <ChevronRight size={17} />
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
                   </TableBody>
                 </Table>
               </TabsContent>
@@ -1533,8 +1534,8 @@ export default function Home() {
                   </p>
                   <p>
                     模型规格来自标注的官方资料或 OpenRouter 模型目录。AA
-                    指数统一为
-                    v4.2；参考速度是评测环境中的模型指标，不代表本表任意渠道的服务速度。含模型回退的配置只在详情展示。
+                    指数统一为 {BENCHMARK_VERSION}
+                    ；参考速度是评测环境中的模型指标，不代表本表任意渠道的服务速度。含模型回退的配置只在详情展示。
                   </p>
                   <p>
                     汇率：1 USD ≈ {catalog.fx.usdCny.toFixed(6)} CNY。由 ECB 于{' '}

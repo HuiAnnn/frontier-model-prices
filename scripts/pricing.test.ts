@@ -13,6 +13,7 @@ import {
   defaultFilters,
   defaultUsage,
   validUsage,
+  sortValue,
 } from '../lib/pricing.ts';
 import {
   validComparison,
@@ -21,6 +22,7 @@ import {
   comparableBenchmark,
   hasDifference,
   channelDestination,
+  BENCHMARK_VERSION,
 } from '../lib/comparison.ts';
 import type { Catalog, Offer } from '../lib/catalog.ts';
 const read = (name: string) =>
@@ -80,12 +82,30 @@ await test('long context is based on one request, with exact boundaries', () => 
   const gemini = official('google/gemini-3.1-pro-preview');
   assert.equal(selectTier(gemini, 200000)?.output, 12);
   assert.equal(selectTier(gemini, 200001)?.output, 18);
-  const minimax = official('minimax/minimax-m3');
+  const minimax = data.offers.find(
+    (o) => o.id === 'minimax/minimax-m3::official::41',
+  )!;
   assert.equal(selectTier(minimax, 512000)?.input, 0.3);
-  assert.equal(selectTier(minimax, 512001)?.input, 0.6);
+  assert.equal(
+    estimate(minimax, { ...usage, promptTokens: 512001 }).total,
+    null,
+  );
+  assert.equal(
+    estimate(minimax, { ...usage, promptTokens: 524288 }).total,
+    null,
+  );
+  assert.equal(selectTier(minimax, 524289)?.input, 0.6);
 });
 await test('zero use does not require unused cache prices; unknown used prices block estimates', () => {
-  const o = official('qwen/qwen3.8-flash');
+  const known = official('qwen/qwen3.8-flash');
+  const o = {
+    ...known,
+    tiers: known.tiers.map((t) => ({
+      ...t,
+      cacheRead: null,
+      cacheWrite: null,
+    })),
+  };
   assert.equal(estimate(o, { ...usage, input: 0, output: 0 }).total, 0);
   assert.equal(estimate(o, { ...usage, cacheRead: 1 }).total, null);
   assert.equal(estimate(o, { ...usage, cacheWrite: 1 }).total, null);
@@ -129,14 +149,18 @@ await test('FX conversion preserves original currency and reverses correctly', (
     84,
   );
   assert.equal(data.fx.usdCny, data.fx.eurCny / data.fx.eurUsd);
+  assert.equal(
+    estimate(sonnet, defaultUsage).total,
+    estimate(sonnet, { ...defaultUsage, fx: data.fx.usdCny }).total,
+  );
 });
 await test('batch and offpeak remain explicit separate offers', () => {
   assert.equal(
     estimate(official('anthropic/claude-sonnet-5', 'batch'), usage).total,
     6,
   );
-  const regular = official('deepseek/deepseek-v4-flash-0731');
-  const valley = official('deepseek/deepseek-v4-flash-0731', 'offpeak');
+  const regular = official('deepseek/deepseek-v4.1-flash-1017');
+  const valley = official('deepseek/deepseek-v4.1-flash-1017', 'offpeak');
   assert.equal(
     estimate(valley, usage).total,
     estimate(regular, usage).total! / 2,
@@ -187,8 +211,9 @@ await test('search, vendor, channel, capability and verification filters compose
     },
     usage,
   );
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0].model.id, 'anthropic/claude-sonnet-5');
+  assert.deepEqual(new Set(rows.map((r) => r.model.id)), new Set([
+    'anthropic/claude-sonnet-5', 'anthropic/claude-sonnet-5.5',
+  ]));
   assert.equal(
     buildRows(
       data.offers,
@@ -232,7 +257,7 @@ await test('snapshot sources, IDs and tier ranges are valid', () => {
   for (const m of data.models) {
     assert.ok(m.sourceIds.length > 0);
     m.sourceIds.forEach((id) => assert.ok(sourceIds.has(id)));
-    if (m.benchmark) assert.match(m.benchmark.version, /4\.2/);
+    if (m.benchmark) assert.equal(m.benchmark.version, BENCHMARK_VERSION);
   }
   for (const o of data.offers) {
     assert.ok(modelIds.has(o.modelId));
@@ -290,7 +315,7 @@ await test('calculator preserves the chosen channel across billing modes and doe
     pickCalculatorRow(batch, sonnet.modelId, route)?.estimate.total,
     6,
   );
-  const grok = official('x-ai/grok-4.6');
+  const grok = official('x-ai/grok-build-0.1');
   assert.equal(
     pickCalculatorRow(batch, grok.modelId, calculatorRouteKey(grok)),
     null,
@@ -394,6 +419,24 @@ await test('comparison never mixes assessment versions or fallback models', () =
   );
   assert.equal(comparableBenchmark({ ...model, benchmark: null }), null);
 });
+await test('price ranking excludes scores and speeds from a different assessment version', () => {
+  const model = data.models.find((m) => m.benchmark?.eligible)!;
+  const row = {
+    model: {
+      ...model,
+      benchmark: {
+        ...model.benchmark!,
+        version: 'AA Intelligence Index v3',
+        score: 99,
+        speed: 999,
+      },
+    },
+    offer: sonnet,
+    estimate: estimate(sonnet, usage),
+  };
+  assert.equal(sortValue(row, 'score', usage), null);
+  assert.equal(sortValue(row, 'speed', usage), null);
+});
 await test('difference filter distinguishes free, missing and unsupported values', () => {
   assert.equal(hasDifference([null, undefined, null]), false);
   assert.equal(hasDifference([0, null]), true);
@@ -423,4 +466,26 @@ await test('channel shortcuts use evidenced HTTPS destinations and human OpenRou
     channelDestination({ ...sonnet, sourceIds: [] }, data.sources),
     null,
   );
+});
+
+await test('refreshed Haiku tiers and Grok Batch discount use the published conditions', () => {
+  const haiku = official('anthropic/claude-haiku-5.5');
+  assert.equal(estimate(haiku, { ...usage, promptTokens: 100000 }).total, 0.6);
+  assert.equal(estimate(haiku, { ...usage, promptTokens: 100001 }).total, 3);
+  const grok = official('x-ai/grok-4.7', 'batch');
+  assert.equal(selectTier(grok, 199999)?.input, 1.6);
+  assert.equal(selectTier(grok, 200000)?.input, 3.2);
+});
+await test('Kimi K3 cache writes replace ordinary input, while missing legacy quotes stay unknown', () => {
+  const kimi = data.offers.find((o) => o.modelId === 'moonshotai/kimi-k3' &&
+    o.channel === 'official' && o.currency === 'USD' && o.mode === 'standard')!;
+  const cached = { ...usage, input: 0, output: 0, cacheWrite: 1 };
+  assert.equal(estimate(kimi, cached).total, 3);
+  assert.equal(estimate(kimi, { ...cached, cacheDuration: '1h' }).total, 6);
+  const legacy = data.offers.filter((o) => o.channel === 'official' &&
+    o.modelId.startsWith('minimax/minimax-m2.7'));
+  assert.equal(legacy.length, 4);
+  assert.ok(legacy.every((o) => !o.verified && estimate(o, usage).total === null));
+  assert.ok(!data.offers.some((o) => o.channel === 'official' &&
+    o.modelId === 'deepseek/deepseek-v4.1-flash'));
 });

@@ -1,8 +1,8 @@
 import type { Model, Offer, Source, Mode } from './catalog';
 import { calculatorRouteKey } from './pricing.ts';
+export { BENCHMARK_VERSION, comparableBenchmark } from './benchmarks.ts';
 
 export const COMPARISON_LIMIT = 4;
-export const BENCHMARK_VERSION = 'AA Intelligence Index v4.2';
 export function validComparison(ids: string[], models: Model[]): boolean {
   return (
     ids.length >= 2 &&
@@ -38,10 +38,6 @@ export function comparisonOffer(
         o.mode === mode,
     ) ?? null
   );
-}
-export function comparableBenchmark(model: Model) {
-  const b = model.benchmark;
-  return b?.eligible && b.version === BENCHMARK_VERSION ? b : null;
 }
 export function hasDifference(values: unknown[]): boolean {
   return new Set(values.map((value) => JSON.stringify(value ?? null))).size > 1;

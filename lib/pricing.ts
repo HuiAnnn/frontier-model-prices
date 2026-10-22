@@ -6,6 +6,8 @@ import type {
   Mode,
   Feature,
 } from './catalog';
+import { comparableBenchmark } from './benchmarks.ts';
+import fxSnapshot from '../data/fx.json' with { type: 'json' };
 export interface Usage {
   input: number;
   output: number;
@@ -34,7 +36,7 @@ export const defaultUsage: Usage = {
   cacheWrite: 0,
   promptTokens: 8000,
   cacheDuration: 'default',
-  fx: 7.7994 / 1.1622,
+  fx: fxSnapshot.usdCny,
   currency: 'CNY',
 };
 export function validUsage(u: Usage): boolean {
@@ -160,9 +162,9 @@ export function sortValue(r: ResultRow, key: SortKey, u: Usage): number | null {
     case 'context':
       return r.offer.context;
     case 'score':
-      return r.model.benchmark?.eligible ? r.model.benchmark.score : null;
+      return comparableBenchmark(r.model)?.score ?? null;
     case 'speed':
-      return r.model.benchmark?.eligible ? r.model.benchmark.speed : null;
+      return comparableBenchmark(r.model)?.speed ?? null;
     default:
       return convert(
         r.offer.verified ? (r.estimate.tier?.[key] ?? null) : null,

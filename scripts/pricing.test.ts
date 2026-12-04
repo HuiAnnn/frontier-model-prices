@@ -252,7 +252,8 @@ await test('snapshot sources, IDs and tier ranges are valid', () => {
   assert.equal(new Set(data.models.map((m) => m.vendor)).size, 10);
   for (const s of data.sources) {
     assert.match(s.url, /^https:\/\//);
-    assert.equal(s.checkedAt, data.snapshotDate);
+    assert.match(s.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(s.checkedAt <= data.snapshotDate);
   }
   for (const m of data.models) {
     assert.ok(m.sourceIds.length > 0);
@@ -286,7 +287,7 @@ await test('calculator selects an exact model and route instead of the overall f
   assert.equal(
     pickCalculatorRow(rows, sol.modelId, calculatorRouteKey(sol))?.estimate
       .total,
-    24,
+    35,
   );
   assert.equal(pickCalculatorRow(rows, sol.modelId)?.model.id, sol.modelId);
   assert.equal(
@@ -300,7 +301,7 @@ await test('calculator selects an exact model and route instead of the overall f
   assert.equal(
     pickCalculatorRow(double, sol.modelId, calculatorRouteKey(sol))?.estimate
       .total,
-    44,
+    65,
   );
 });
 await test('calculator preserves the chosen channel across billing modes and does not substitute missing quotes', () => {

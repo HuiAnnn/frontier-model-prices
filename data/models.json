@@ -16,13 +16,13 @@
       "openai-reasoning"
     ],
     "benchmark": {
-      "score": 52.673669395513,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 56.8538559596797,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "GPT-6 Astra (Max)",
       "eligible": true,
-      "speed": 56.7399029920059,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/gpt-6-astra",
-      "sourceId": "aa"
+      "sourceId": "aa:gpt-6-astra"
     }
   },
   {
@@ -41,15 +41,7 @@
       "openai-gpt-5.6-sol",
       "openai-reasoning"
     ],
-    "benchmark": {
-      "score": 46.9727068915036,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "GPT-5.6 Sol (Max)",
-      "eligible": true,
-      "speed": 80.8788143484042,
-      "url": "https://artificialanalysis.ai/models/gpt-5-6-sol",
-      "sourceId": "aa:gpt-5-6-sol"
-    }
+    "benchmark": null
   },
   {
     "id": "openai/gpt-5.6-terra",
@@ -68,11 +60,11 @@
       "openai-reasoning"
     ],
     "benchmark": {
-      "score": 42.0829248239494,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 32.242346264636,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "GPT-5.6 Terra (Max)",
       "eligible": true,
-      "speed": 124.92801998848,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/gpt-5-6-terra",
       "sourceId": "aa:gpt-5-6-terra"
     }
@@ -94,11 +86,11 @@
       "openai-reasoning"
     ],
     "benchmark": {
-      "score": 37.3244239690841,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 23.7902433286348,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "GPT-5.6 Luna (Max)",
       "eligible": true,
-      "speed": 129.814822047492,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/gpt-5-6-luna",
       "sourceId": "aa:gpt-5-6-luna"
     }
@@ -122,13 +114,13 @@
       "claude-thinking"
     ],
     "benchmark": {
-      "score": 53.3549259623252,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 49.2782199915657,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "Claude Fable 5.1 (Max, Default Fallback)",
       "eligible": false,
-      "speed": 68.8493769689273,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
-      "sourceId": "aa"
+      "sourceId": "aa:claude-fable-5-1"
     }
   },
   {
@@ -150,11 +142,11 @@
       "claude-thinking"
     ],
     "benchmark": {
-      "score": 50.7771115797629,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 44.1646231569372,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "Claude Opus 5 (Max)",
       "eligible": true,
-      "speed": 51.1113538772133,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/claude-opus-5",
       "sourceId": "aa:claude-opus-5"
     }
@@ -234,13 +226,13 @@
       "google"
     ],
     "benchmark": {
-      "score": 40.9262321765904,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 30.695296844214,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "Gemini 3.8 Flash (High)",
       "eligible": true,
-      "speed": 136.580472648858,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/gemini-3-8-flash",
-      "sourceId": "aa"
+      "sourceId": "aa:gemini-3-8-flash"
     }
   },
   {
@@ -260,11 +252,11 @@
       "google"
     ],
     "benchmark": {
-      "score": 22.1685424839812,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 11.6563462044212,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "Gemini 3.5 Flash-Lite",
       "eligible": true,
-      "speed": 403.713103295682,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
       "sourceId": "aa:gemini-3-5-flash-lite"
     }
@@ -285,15 +277,7 @@
       "grok-grok-4.6",
       "grok-reasoning"
     ],
-    "benchmark": {
-      "score": 44.3113073012592,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "Grok 4.6 (High)",
-      "eligible": true,
-      "speed": 76.6943295894981,
-      "url": "https://artificialanalysis.ai/models/grok-4-6",
-      "sourceId": "aa:grok-4-6"
-    }
+    "benchmark": null
   },
   {
     "id": "x-ai/grok-4.3",
@@ -318,7 +302,7 @@
     "name": "Grok Build 0.1",
     "vendor": "xAI",
     "tier": "编程",
-    "status": "正式版",
+    "status": "已退役",
     "context": 256000,
     "maxOutput": null,
     "vision": true,
@@ -327,6 +311,433 @@
     "reasoning": "支持推理；推理 Token 计入总用量，以 API usage 为准。",
     "sourceIds": [
       "grok-grok-build-0.1",
+      "grok-reasoning",
+      "grok-retirements"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "vendor": "Anthropic",
+    "tier": "低价",
+    "status": "正式版",
+    "context": 1000000,
+    "maxOutput": 128000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "默认开启自适应思考；思考 Token 按输出计费并计入输出上限。",
+    "sourceIds": [
+      "claude-haiku-5-5",
+      "claude-models",
+      "claude-structured",
+      "claude-thinking"
+    ],
+    "benchmark": {
+      "score": 36.5350486385192,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Claude Haiku 5.5 (Max)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+      "sourceId": "aa:claude-haiku-5-5"
+    }
+  },
+  {
+    "id": "anthropic/claude-opus-5.5",
+    "name": "Claude Opus 5.5",
+    "vendor": "Anthropic",
+    "tier": "旗舰",
+    "status": "正式版",
+    "context": 1000000,
+    "maxOutput": 128000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "自适应思考始终开启；思考 Token 按输出计费并计入输出上限。",
+    "sourceIds": [
+      "claude-opus-5-5",
+      "claude-models",
+      "claude-structured",
+      "claude-thinking"
+    ],
+    "benchmark": {
+      "score": 59.1249717392035,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Claude Opus 5.5 (Max, Default Fallback)",
+      "eligible": false,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+      "sourceId": "aa:claude-opus-5-5"
+    }
+  },
+  {
+    "id": "anthropic/claude-sonnet-5.5",
+    "name": "Claude Sonnet 5.5",
+    "vendor": "Anthropic",
+    "tier": "均衡",
+    "status": "正式版",
+    "context": 1000000,
+    "maxOutput": 128000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "默认开启自适应思考；思考 Token 按输出计费并计入输出上限。",
+    "sourceIds": [
+      "claude-sonnet-5-5",
+      "claude-models",
+      "claude-structured",
+      "claude-thinking"
+    ],
+    "benchmark": {
+      "score": 54.7282014953324,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Claude Sonnet 5.5 (Max, Default Fallback)",
+      "eligible": false,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+      "sourceId": "aa:claude-sonnet-5-5"
+    }
+  },
+  {
+    "id": "google/gemini-4-argon",
+    "name": "Gemini 4 Argon",
+    "vendor": "Google",
+    "tier": "旗舰",
+    "status": "已弃用",
+    "context": 1048576,
+    "maxOutput": 65536,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持思考；思考 Token 包含在输出计费中。",
+    "sourceIds": [
+      "google-gemini-4-argon",
+      "google"
+    ],
+    "benchmark": {
+      "score": 50.513203691549,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Gemini 4 Argon (High)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/gemini-4-argon",
+      "sourceId": "aa:gemini-4-argon"
+    }
+  },
+  {
+    "id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "vendor": "OpenAI",
+    "tier": "低价",
+    "status": "正式版",
+    "context": 1050000,
+    "maxOutput": 128000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持推理；思考 Token 按输出计费并占用输出上限。",
+    "sourceIds": [
+      "openai-gpt-6-luna",
+      "openai-reasoning"
+    ],
+    "benchmark": {
+      "score": 27.8552004938153,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "GPT-6 Luna (Max)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+      "sourceId": "aa:gpt-6-luna"
+    }
+  },
+  {
+    "id": "openai/gpt-6.1-sol",
+    "name": "GPT-6.1 Sol",
+    "vendor": "OpenAI",
+    "tier": "均衡",
+    "status": "正式版",
+    "context": 1050000,
+    "maxOutput": 128000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持推理；思考 Token 按输出计费并占用输出上限。",
+    "sourceIds": [
+      "openai-gpt-6.1-sol",
+      "openai-reasoning"
+    ],
+    "benchmark": {
+      "score": 54.6592388643199,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "GPT-6.1 Sol (Max)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol",
+      "sourceId": "aa:gpt-6-1-sol"
+    }
+  },
+  {
+    "id": "x-ai/grok-4.7",
+    "name": "Grok 4.7",
+    "vendor": "xAI",
+    "tier": "旗舰",
+    "status": "正式版",
+    "context": 500000,
+    "maxOutput": null,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持推理；推理 Token 计入总用量，以 API usage 为准。",
+    "sourceIds": [
+      "grok-grok-4.7",
+      "grok-reasoning"
+    ],
+    "benchmark": {
+      "score": 35.3663261006589,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Grok 4.7 (Xhigh)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/grok-4-7",
+      "sourceId": "aa:grok-4-7"
+    }
+  },
+  {
+    "id": "openai/gpt-6.2-astra",
+    "name": "GPT-6.2 Astra",
+    "vendor": "OpenAI",
+    "tier": "旗舰",
+    "status": "正式版",
+    "context": 1050000,
+    "maxOutput": 128000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持推理；思考 Token 按输出计费并占用输出上限。",
+    "sourceIds": [
+      "openai-gpt-6.2-astra",
+      "openai-reasoning"
+    ],
+    "benchmark": {
+      "score": 62.189304109902,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "GPT-6.2 Astra (Max)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+      "sourceId": "aa:gpt-6-2-astra"
+    }
+  },
+  {
+    "id": "openai/gpt-6.2-sol",
+    "name": "GPT-6.2 Sol",
+    "vendor": "OpenAI",
+    "tier": "均衡",
+    "status": "正式版",
+    "context": 1050000,
+    "maxOutput": 128000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持推理；思考 Token 按输出计费并占用输出上限。",
+    "sourceIds": [
+      "openai-gpt-6.2-sol",
+      "openai-reasoning"
+    ],
+    "benchmark": {
+      "score": 57.2576209885477,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "GPT-6.2 Sol (Max)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "sourceId": "aa:gpt-6-2-sol"
+    }
+  },
+  {
+    "id": "openai/gpt-6.1-terra",
+    "name": "GPT-6.1 Terra",
+    "vendor": "OpenAI",
+    "tier": "低价",
+    "status": "正式版",
+    "context": 1050000,
+    "maxOutput": 128000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持推理；思考 Token 按输出计费并占用输出上限。",
+    "sourceIds": [
+      "openai-gpt-6.1-terra",
+      "openai-reasoning"
+    ],
+    "benchmark": {
+      "score": 51.3907865344692,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "GPT-6.1 Terra (Max)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+      "sourceId": "aa:gpt-6-1-terra"
+    }
+  },
+  {
+    "id": "openai/gpt-6-sol",
+    "name": "GPT-6 Sol",
+    "vendor": "OpenAI",
+    "tier": "均衡",
+    "status": "正式版",
+    "context": 1050000,
+    "maxOutput": 128000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持推理；思考 Token 按输出计费并占用输出上限。",
+    "sourceIds": [
+      "openai-gpt-6-sol",
+      "openai-reasoning"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "google/gemini-4-carbon",
+    "name": "Gemini 4 Carbon",
+    "vendor": "Google",
+    "tier": "旗舰",
+    "status": "正式版",
+    "context": 1048576,
+    "maxOutput": 65536,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持思考；思考 Token 包含在输出计费中。",
+    "sourceIds": [
+      "google-gemini-4-carbon",
+      "google"
+    ],
+    "benchmark": {
+      "score": 60.1267489305361,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Gemini 4 Carbon (High)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+      "sourceId": "aa:gemini-4-carbon"
+    }
+  },
+  {
+    "id": "google/gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "vendor": "Google",
+    "tier": "旗舰",
+    "status": "正式版",
+    "context": 1048576,
+    "maxOutput": 65536,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持思考；思考 Token 包含在输出计费中。",
+    "sourceIds": [
+      "google-gemini-4-neon",
+      "google"
+    ],
+    "benchmark": {
+      "score": 61.5497642907825,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Gemini 4 Neon (Xhigh)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+      "sourceId": "aa:gemini-4-neon"
+    }
+  },
+  {
+    "id": "google/gemini-4-hydrogen",
+    "name": "Gemini 4 Hydrogen",
+    "vendor": "Google",
+    "tier": "均衡",
+    "status": "正式版",
+    "context": 1048576,
+    "maxOutput": 65536,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持思考；思考 Token 包含在输出计费中。",
+    "sourceIds": [
+      "google-gemini-4-hydrogen",
+      "google"
+    ],
+    "benchmark": {
+      "score": 54.0707438832693,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Gemini 4 Hydrogen (Xhigh)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+      "sourceId": "aa:gemini-4-hydrogen"
+    }
+  },
+  {
+    "id": "google/gemini-3.6-flash",
+    "name": "Gemini 3.6 Flash",
+    "vendor": "Google",
+    "tier": "均衡",
+    "status": "正式版",
+    "context": 1048576,
+    "maxOutput": 65536,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持思考；思考 Token 包含在输出计费中。",
+    "sourceIds": [
+      "google-gemini-3.6-flash",
+      "google"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "anthropic/claude-fable-5.2",
+    "name": "Claude Fable 5.2",
+    "vendor": "Anthropic",
+    "tier": "旗舰",
+    "status": "正式版",
+    "context": 1000000,
+    "maxOutput": 128000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "自适应思考始终开启；思考 Token 按输出计费并计入输出上限。",
+    "sourceIds": [
+      "claude-fable-5-2",
+      "claude-models",
+      "claude-structured",
+      "claude-thinking"
+    ],
+    "benchmark": {
+      "score": 64.7656159586463,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Claude Fable 5.2 (Max, Default Fallback)",
+      "eligible": false,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+      "sourceId": "aa:claude-fable-5-2"
+    }
+  },
+  {
+    "id": "x-ai/grok-4.5",
+    "name": "Grok 4.5",
+    "vendor": "xAI",
+    "tier": "均衡",
+    "status": "正式版",
+    "context": 500000,
+    "maxOutput": null,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持推理；推理 Token 计入总用量，以 API usage 为准。",
+    "sourceIds": [
+      "grok-grok-4.5",
       "grok-reasoning"
     ],
     "benchmark": null
@@ -349,11 +760,11 @@
       "deepseek-context"
     ],
     "benchmark": {
-      "score": 35.9967791278402,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 23.0632981493003,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "DeepSeek V4 Pro 0813 (Max)",
       "eligible": true,
-      "speed": 82.937269870995,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/deepseek-v4-pro",
       "sourceId": "aa:deepseek-v4-pro"
     }
@@ -411,13 +822,13 @@
       "qwen"
     ],
     "benchmark": {
-      "score": 45.4152084980521,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 33.6861915246676,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "Qwen3.8 Max (0902)",
       "eligible": true,
-      "speed": 40.2871380794536,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/qwen3-8-max",
-      "sourceId": "aa"
+      "sourceId": "aa:qwen3-8-max"
     }
   },
   {
@@ -474,13 +885,13 @@
       "big-models"
     ],
     "benchmark": {
-      "score": 44.777392385614,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 31.5523717428719,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "GLM-5.3 (Max)",
       "eligible": true,
-      "speed": 74.3712638780692,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/glm-5-3",
-      "sourceId": "aa"
+      "sourceId": "aa:glm-5-3"
     }
   },
   {
@@ -501,13 +912,13 @@
       "big-models"
     ],
     "benchmark": {
-      "score": 41.807466113455,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "GLM-5.3-Flash",
+      "score": 27.742995221489,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "GLM-5.3-Flash (Max)",
       "eligible": true,
-      "speed": 68.5290879674535,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/glm-5-3-flash",
-      "sourceId": "aa"
+      "sourceId": "aa:glm-5-3-flash"
     }
   },
   {
@@ -548,22 +959,14 @@
       "kimi-format",
       "kimi-thinking"
     ],
-    "benchmark": {
-      "score": 43.5938229518782,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "Kimi K3 (Max)",
-      "eligible": true,
-      "speed": 38.6768577570558,
-      "url": "https://artificialanalysis.ai/models/kimi-k3",
-      "sourceId": "aa"
-    }
+    "benchmark": null
   },
   {
     "id": "moonshotai/kimi-k2.7-code",
     "name": "Kimi K2.7 Code",
     "vendor": "Kimi",
     "tier": "编程",
-    "status": "正式版",
+    "status": "仅存量账户",
     "context": 262144,
     "maxOutput": null,
     "vision": true,
@@ -584,7 +987,7 @@
     "name": "Kimi K2.6",
     "vendor": "Kimi",
     "tier": "均衡",
-    "status": "正式版",
+    "status": "仅存量账户",
     "context": 262144,
     "maxOutput": null,
     "vision": true,
@@ -618,11 +1021,11 @@
       "mini-messages"
     ],
     "benchmark": {
-      "score": 29.2202932236316,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 19.0483629313801,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "MiniMax-M3",
       "eligible": true,
-      "speed": 87.113129630159,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/minimax-m3",
       "sourceId": "aa:minimax-m3"
     }
@@ -648,7 +1051,7 @@
   },
   {
     "id": "bytedance/doubao-seed-evolving",
-    "name": "Doubao Seed Evolving · 0909",
+    "name": "Doubao Seed Evolving · 1105",
     "vendor": "豆包",
     "tier": "旗舰",
     "status": "滚动更新",
@@ -740,15 +1143,7 @@
       "deepseek-api",
       "deepseek-context"
     ],
-    "benchmark": {
-      "score": 39.456167472527,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "DeepSeek V4.1 Flash (Max)",
-      "eligible": true,
-      "speed": 215.753187951174,
-      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-      "sourceId": "aa:deepseek-v4-1-flash"
-    }
+    "benchmark": null
   },
   {
     "id": "qwen/qwen3.7-flash",
@@ -811,7 +1206,7 @@
     "name": "Kimi K2.7 Code Highspeed",
     "vendor": "Kimi",
     "tier": "高速",
-    "status": "正式版",
+    "status": "仅存量账户",
     "context": 262144,
     "maxOutput": null,
     "vision": true,
@@ -847,90 +1242,6 @@
     "benchmark": null
   },
   {
-    "id": "anthropic/claude-haiku-5.5",
-    "name": "Claude Haiku 5.5",
-    "vendor": "Anthropic",
-    "tier": "低价",
-    "status": "正式版",
-    "context": 1000000,
-    "maxOutput": 128000,
-    "vision": true,
-    "tools": true,
-    "structured": true,
-    "reasoning": "默认开启自适应思考；思考 Token 按输出计费并计入输出上限。",
-    "sourceIds": [
-      "claude-haiku-5-5",
-      "claude-models",
-      "claude-structured",
-      "claude-thinking"
-    ],
-    "benchmark": {
-      "score": 43.3950199670746,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "Claude Haiku 5.5 (Max)",
-      "eligible": true,
-      "speed": 235.007521973794,
-      "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
-      "sourceId": "aa"
-    }
-  },
-  {
-    "id": "anthropic/claude-opus-5.5",
-    "name": "Claude Opus 5.5",
-    "vendor": "Anthropic",
-    "tier": "旗舰",
-    "status": "正式版",
-    "context": 1000000,
-    "maxOutput": 128000,
-    "vision": true,
-    "tools": true,
-    "structured": true,
-    "reasoning": "自适应思考始终开启；思考 Token 按输出计费并计入输出上限。",
-    "sourceIds": [
-      "claude-opus-5-5",
-      "claude-models",
-      "claude-structured",
-      "claude-thinking"
-    ],
-    "benchmark": {
-      "score": 57.6223698102963,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "Claude Opus 5.5 (Max, Default Fallback)",
-      "eligible": false,
-      "speed": 95.1253312388383,
-      "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
-      "sourceId": "aa"
-    }
-  },
-  {
-    "id": "anthropic/claude-sonnet-5.5",
-    "name": "Claude Sonnet 5.5",
-    "vendor": "Anthropic",
-    "tier": "均衡",
-    "status": "正式版",
-    "context": 1000000,
-    "maxOutput": 128000,
-    "vision": true,
-    "tools": true,
-    "structured": true,
-    "reasoning": "默认开启自适应思考；思考 Token 按输出计费并计入输出上限。",
-    "sourceIds": [
-      "claude-sonnet-5-5",
-      "claude-models",
-      "claude-structured",
-      "claude-thinking"
-    ],
-    "benchmark": {
-      "score": 56.0001286580794,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "Claude Sonnet 5.5 (Max, Default Fallback)",
-      "eligible": false,
-      "speed": 133.818391860326,
-      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
-      "sourceId": "aa"
-    }
-  },
-  {
     "id": "deepseek/deepseek-v4.1-flash-1017",
     "name": "DeepSeek V4.1 Flash · 1017",
     "vendor": "DeepSeek",
@@ -948,39 +1259,13 @@
       "deepseek-context"
     ],
     "benchmark": {
-      "score": 45.0965048681912,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 32.4041772319906,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "DeepSeek V4.1 Flash 1017 (Max)",
       "eligible": true,
-      "speed": 203.375246024107,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-      "sourceId": "aa"
-    }
-  },
-  {
-    "id": "google/gemini-4-argon",
-    "name": "Gemini 4 Argon",
-    "vendor": "Google",
-    "tier": "旗舰",
-    "status": "正式版",
-    "context": 1048576,
-    "maxOutput": 65536,
-    "vision": true,
-    "tools": true,
-    "structured": true,
-    "reasoning": "支持思考；思考 Token 包含在输出计费中。",
-    "sourceIds": [
-      "google-gemini-4-argon",
-      "google"
-    ],
-    "benchmark": {
-      "score": 52.5605655745982,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "Gemini 4 Argon (High)",
-      "eligible": true,
-      "speed": 81.6235959873527,
-      "url": "https://artificialanalysis.ai/models/gemini-4-argon",
-      "sourceId": "aa"
+      "sourceId": "aa:deepseek-v4-1-flash-1017"
     }
   },
   {
@@ -1002,65 +1287,13 @@
       "mini-release"
     ],
     "benchmark": {
-      "score": 42.7057475126235,
-      "version": "AA Intelligence Index v4.3.2",
+      "score": 29.0595214290458,
+      "version": "AA Intelligence Index v5.0.2",
       "setting": "MiniMax-M3.1-Flash",
       "eligible": true,
-      "speed": 104.680922396914,
+      "speed": null,
       "url": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
-      "sourceId": "aa"
-    }
-  },
-  {
-    "id": "openai/gpt-6-luna",
-    "name": "GPT-6 Luna",
-    "vendor": "OpenAI",
-    "tier": "低价",
-    "status": "正式版",
-    "context": 1050000,
-    "maxOutput": 128000,
-    "vision": true,
-    "tools": true,
-    "structured": true,
-    "reasoning": "支持推理；思考 Token 按输出计费并占用输出上限。",
-    "sourceIds": [
-      "openai-gpt-6-luna",
-      "openai-reasoning"
-    ],
-    "benchmark": {
-      "score": 38.1245186869738,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "GPT-6 Luna (Max)",
-      "eligible": true,
-      "speed": 115.470688266048,
-      "url": "https://artificialanalysis.ai/models/gpt-6-luna",
-      "sourceId": "aa"
-    }
-  },
-  {
-    "id": "openai/gpt-6.1-sol",
-    "name": "GPT-6.1 Sol",
-    "vendor": "OpenAI",
-    "tier": "均衡",
-    "status": "正式版",
-    "context": 1050000,
-    "maxOutput": 128000,
-    "vision": true,
-    "tools": true,
-    "structured": true,
-    "reasoning": "支持推理；思考 Token 按输出计费并占用输出上限。",
-    "sourceIds": [
-      "openai-gpt-6.1-sol",
-      "openai-reasoning"
-    ],
-    "benchmark": {
-      "score": 51.8332597011541,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "GPT-6.1 Sol (Max)",
-      "eligible": true,
-      "speed": 54.1285943968268,
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-sol",
-      "sourceId": "aa"
+      "sourceId": "aa:minimax-m3-1-flash"
     }
   },
   {
@@ -1082,32 +1315,6 @@
     "benchmark": null
   },
   {
-    "id": "x-ai/grok-4.7",
-    "name": "Grok 4.7",
-    "vendor": "xAI",
-    "tier": "旗舰",
-    "status": "正式版",
-    "context": 500000,
-    "maxOutput": null,
-    "vision": true,
-    "tools": true,
-    "structured": true,
-    "reasoning": "支持推理；推理 Token 计入总用量，以 API usage 为准。",
-    "sourceIds": [
-      "grok-grok-4.7",
-      "grok-reasoning"
-    ],
-    "benchmark": {
-      "score": 46.4465506302286,
-      "version": "AA Intelligence Index v4.3.2",
-      "setting": "Grok 4.7 (Xhigh)",
-      "eligible": true,
-      "speed": 87.6969377245388,
-      "url": "https://artificialanalysis.ai/models/grok-4-7",
-      "sourceId": "aa"
-    }
-  },
-  {
     "id": "bytedance/doubao-seed-2.1-lite-260915",
     "name": "Doubao Seed 2.1 Lite · 260915",
     "vendor": "豆包",
@@ -1123,6 +1330,165 @@
       "doubao-models",
       "doubao",
       "doubao-thinking"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "qwen/qwen4-max",
+    "name": "Qwen4 Max",
+    "vendor": "通义千问",
+    "tier": "旗舰",
+    "status": "正式版",
+    "context": 1000000,
+    "maxOutput": 262144,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持思考与非思考模式，思维链与回答按输出计费。",
+    "sourceIds": [
+      "qwen4-max",
+      "qwen",
+      "qwen4-cache"
+    ],
+    "benchmark": {
+      "score": 42.7904442277464,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Qwen4 Max",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/qwen4-max",
+      "sourceId": "aa:qwen4-max"
+    }
+  },
+  {
+    "id": "qwen/qwen4-35b-a3b",
+    "name": "Qwen4 35B A3B",
+    "vendor": "通义千问",
+    "tier": "低价",
+    "status": "正式版",
+    "context": 1000000,
+    "maxOutput": null,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持思考与非思考模式，思维链与回答按输出计费。",
+    "sourceIds": [
+      "qwen435",
+      "qwen",
+      "qwen4-cache"
+    ],
+    "benchmark": {
+      "score": 24.714610711491,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Qwen4 35B A3B (Xhigh)",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "sourceId": "aa:qwen4-35b-a3b"
+    }
+  },
+  {
+    "id": "z-ai/glm-5.4",
+    "name": "GLM-5.4",
+    "vendor": "智谱",
+    "tier": "旗舰",
+    "status": "正式版",
+    "context": 1000000,
+    "maxOutput": 131072,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "支持思考模式和工具调用。",
+    "sourceIds": [
+      "glm54",
+      "big-models",
+      "zai-api"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "z-ai/glm-5.3-flashx-legal",
+    "name": "GLM-5.3 FlashX Legal",
+    "vendor": "智谱",
+    "tier": "法律",
+    "status": "正式版",
+    "context": 1000000,
+    "maxOutput": 131072,
+    "vision": null,
+    "tools": true,
+    "structured": null,
+    "reasoning": "面向法律文档与推理场景。",
+    "sourceIds": [
+      "zai-flash53",
+      "big-models",
+      "zai-api"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "minimax/minimax-m4",
+    "name": "MiniMax M4",
+    "vendor": "MiniMax",
+    "tier": "旗舰",
+    "status": "正式版",
+    "context": 1000000,
+    "maxOutput": 262144,
+    "vision": true,
+    "tools": true,
+    "structured": null,
+    "reasoning": "始终开启思考，可调推理强度。",
+    "sourceIds": [
+      "mini-gen",
+      "mini-chat",
+      "mini-release"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "moonshotai/kimi-k3.1-pro",
+    "name": "Kimi K3.1 Pro",
+    "vendor": "Kimi",
+    "tier": "旗舰",
+    "status": "正式版",
+    "context": 1048576,
+    "maxOutput": 1048576,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "始终思考，支持 low、high、max，默认 max。",
+    "sourceIds": [
+      "kimi-k31",
+      "kimi-models",
+      "kimi-api",
+      "kimi-format"
+    ],
+    "benchmark": {
+      "score": 46.553633775429,
+      "version": "AA Intelligence Index v5.0.2",
+      "setting": "Kimi K3.1 Pro",
+      "eligible": true,
+      "speed": null,
+      "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "sourceId": "aa:kimi-k3-1-pro"
+    }
+  },
+  {
+    "id": "moonshotai/kimi-k3.1-pro-highspeed",
+    "name": "Kimi K3.1 Pro Highspeed",
+    "vendor": "Kimi",
+    "tier": "高速",
+    "status": "正式版",
+    "context": 1048576,
+    "maxOutput": 1048576,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "始终思考，支持 low、high、max，默认 max。",
+    "sourceIds": [
+      "kimi-k31",
+      "kimi-models",
+      "kimi-api",
+      "kimi-format"
     ],
     "benchmark": null
   }

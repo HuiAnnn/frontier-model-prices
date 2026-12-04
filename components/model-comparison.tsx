@@ -32,7 +32,13 @@ import {
 } from '@/components/ui/table';
 import { ModelPicker } from '@/components/model-picker';
 import { ChannelLink } from '@/components/channel-link';
-import { catalog, channels, modeNames, sourceById } from '@/lib/catalog';
+import {
+  catalog,
+  channels,
+  modeNames,
+  modelById,
+  sourceById,
+} from '@/lib/catalog';
 import type { Mode, Model, Offer } from '@/lib/catalog';
 import {
   calculatorRouteKey,
@@ -68,9 +74,9 @@ interface SpecRow {
 }
 const UNKNOWN = '暂无可靠数据';
 const initialModels = [
-  'openai/gpt-5.6-sol',
-  'anthropic/claude-sonnet-5',
-  'google/gemini-3.8-flash',
+  'openai/gpt-6.2-sol',
+  'anthropic/claude-sonnet-5.5',
+  'google/gemini-4-neon',
 ];
 function datum(value: unknown, content?: ReactNode): Datum {
   return {
@@ -112,7 +118,11 @@ export function ModelComparison({
   onOfferDetails: (offer: Offer) => void;
   active: boolean;
 }) {
-  const [selected, setSelected] = useState(initialModels);
+  const [selected, setSelected] = useState(() =>
+    [...new Set([...initialModels, ...catalog.models.map((model) => model.id)])]
+      .filter((id) => modelById.has(id))
+      .slice(0, initialModels.length),
+  );
   const comparisonRef = useRef<HTMLDivElement>(null);
   useComparisonScroll(comparisonRef, active);
   const [routeKeys, setRouteKeys] = useState<Record<string, string>>({});

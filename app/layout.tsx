@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg' },
   title: '模型价目 · 前沿模型价格与渠道',
   description:
-    '比较前沿模型的每百万 Token 价格、渠道和能力，按你的用量估算成本。所有报价附核验日期与来源。',
+    '比较文本与对话、图片生成和视频生成模型的 API 价格、渠道与计费规格。所有报价附核验日期与来源。',
 };
 export default function RootLayout({
   children,

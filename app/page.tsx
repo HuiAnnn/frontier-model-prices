@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ChannelLink } from '@/components/channel-link';
+import { GenerationPrices } from '@/components/generation-prices';
 import { ModelComparison } from '@/components/model-comparison';
 import { Button } from '@/components/ui/button';
 import {
@@ -268,6 +269,7 @@ function ModelLabel({ model, onClick }: { model: Model; onClick: () => void }) {
 const blankOrNumber = (s: string) => (s.trim() === '' ? Number.NaN : Number(s));
 const PAGE_SIZE = 12;
 export default function Home() {
+  const [category, setCategory] = useState('text');
   const [filters, setFilters] = useState<Filters>(defaultFilters);
   const [numbers, setNumbers] = useState({
     input: '1',
@@ -432,7 +434,7 @@ export default function Home() {
         };
       }
     ).modelContext;
-    if (!context?.registerTool) return;
+    if (!context?.registerTool || category !== 'text') return;
     const lifecycle = new AbortController();
     const tools = [
       {
@@ -650,7 +652,7 @@ export default function Home() {
       }
     }
     return () => lifecycle.abort();
-  }, []);
+  }, [category]);
   return (
     <>
       <a href="#main" className="skip-link">
@@ -664,30 +666,19 @@ export default function Home() {
             </span>
             模型价目
           </div>
-          <nav className="page-navigation" aria-label="页面导航">
-            <button
-              aria-current={pageSection === 'overview' ? 'page' : undefined}
-              onClick={() => setPageSection('overview')}
-            >
-              价格总览
-            </button>
-            <button
-              aria-current={pageSection === 'compare' ? 'page' : undefined}
-              onClick={() => setPageSection('compare')}
-            >
-              模型对比
-            </button>
-          </nav>
+
           <div className="header-actions">
-            <Button
-              variant="ghost"
-              className="source-button"
-              aria-label="来源与口径"
-              onClick={() => setPanel('sources')}
-            >
-              <BookOpen size={15} />
-              <span>来源与口径</span>
-            </Button>
+            {category === 'text' && (
+              <Button
+                variant="ghost"
+                className="source-button"
+                aria-label="来源与口径"
+                onClick={() => setPanel('sources')}
+              >
+                <BookOpen size={15} />
+                <span>来源与口径</span>
+              </Button>
+            )}
             <Segments
               label="显示币种"
               value={currency}
@@ -701,798 +692,855 @@ export default function Home() {
         </div>
       </header>
       <main className="workspace" id="main">
-        <div className="title-row">
-          <div>
-            <h1>
-              {pageSection === 'compare'
-                ? '选几个模型，逐项看清。'
-                : '找到适合你的模型。'}
-            </h1>
-            <p className="subtitle">
-              {catalog.models.length} 款模型，{Object.keys(channels).length}{' '}
-              {pageSection === 'compare'
-                ? '类渠道。并排比较价格、能力与实际调用限制。'
-                : '类渠道。按你的用量，算清每一笔成本。'}
-            </p>
-          </div>
-          <button
-            className="snapshot-badge"
-            onClick={() => setPanel('sources')}
-          >
-            <span className="dot" />
-            价格快照 · {catalog.snapshotDate.replaceAll('-', '.')}
-            <Info size={13} />
-          </button>
-        </div>
-        <div hidden={pageSection !== 'overview'}>
-          <section className="panel calculator" aria-labelledby="calc-title">
-            <div className="calculator-heading">
-              <div className="section-label" id="calc-title">
-                <Calculator size={17} />
-                估算你的用量成本
-              </div>
+        <Tabs
+          value={category}
+          onValueChange={(value) => setCategory(String(value))}
+        >
+          <TabsList className="category-tabs" aria-label="模型类型">
+            <TabsTrigger value="text">文本与对话</TabsTrigger>
+            <TabsTrigger value="image">图片生成</TabsTrigger>
+            <TabsTrigger value="video">视频生成</TabsTrigger>
+          </TabsList>
+          <TabsContent value="text" keepMounted>
+            <nav className="text-navigation" aria-label="页面导航">
               <button
-                className="text-button"
-                aria-expanded={advanced}
-                aria-controls="advanced-options"
-                onClick={() => setAdvanced(!advanced)}
+                aria-current={pageSection === 'overview' ? 'page' : undefined}
+                onClick={() => setPageSection('overview')}
               >
-                <SlidersHorizontal size={14} />
-                高级设置
-                <ChevronRight size={13} className={advanced ? 'rotate' : ''} />
+                价格总览
               </button>
-            </div>
-            <div className="calculator-targets">
-              <div className="field">
-                <span className="field-label">测算模型</span>
-                <Choice
-                  label="测算模型"
-                  value={calculatorSelection.modelId}
-                  options={[
-                    { value: 'auto', label: '自动比较最低价' },
-                    ...catalog.models.map((m) => ({
-                      value: m.id,
-                      label: `${m.name} · ${m.vendor}`,
-                    })),
-                  ]}
-                  onChange={(modelId) =>
-                    setCalculatorSelection({ modelId, routeKey: 'auto' })
-                  }
-                />
-              </div>
-              {calculatorSelection.modelId !== 'auto' && (
-                <div className="field">
-                  <span className="field-label">调用渠道 / 上游</span>
-                  <Choice
-                    label="测算渠道"
-                    value={calculatorSelection.routeKey}
-                    options={[
-                      { value: 'auto', label: '自动选择此模型最低价渠道' },
-                      ...calculatorRoutes.map((o) => ({
-                        value: calculatorRouteKey(o),
-                        label: `${channels[o.channel]} · ${o.provider} · ${o.region}`,
-                      })),
-                    ]}
-                    onChange={(routeKey) =>
-                      setCalculatorSelection((p) => ({ ...p, routeKey }))
-                    }
-                  />
-                </div>
-              )}
-              <p className="calculator-selection-note">
-                {calculatorSelection.modelId === 'auto'
-                  ? '从下方筛选结果中比较最低费用。'
-                  : '按所选模型与渠道测算；下方价格榜仍可独立筛选。'}
-              </p>
-            </div>
-            <div className="calc-row">
-              <NumberField
-                id="input"
-                label="普通输入"
-                value={numbers.input}
-                onChange={(v) => changeNumber('input', v)}
-              />
-              <span className="math-plus">+</span>
-              <NumberField
-                id="output"
-                label="计费输出 · 含思考 Token"
-                value={numbers.output}
-                onChange={(v) => changeNumber('output', v)}
-              />
-              <div className="preset-field">
-                <span className="field-label">输入 : 输出</span>
-                <Segments
-                  label="用量预设"
-                  value={preset}
-                  options={[
-                    { value: '1:1', label: '1 : 1' },
-                    { value: '4:1', label: '4 : 1' },
-                    { value: '10:1', label: '10 : 1' },
-                  ]}
-                  onChange={(v) => {
-                    setNumbers((p) => ({
-                      ...p,
-                      input: '1',
-                      output: v === '4:1' ? '0.25' : v === '10:1' ? '0.1' : '1',
-                      cacheRead: '0',
-                      cacheWrite: '0',
-                    }));
-                    setPage(1);
-                  }}
-                />
-              </div>
-              <div
-                className="calculator-result"
-                aria-live="polite"
-                aria-atomic="true"
+              <button
+                aria-current={pageSection === 'compare' ? 'page' : undefined}
+                onClick={() => setPageSection('compare')}
               >
-                <span className="field-label">
-                  {calculatorSelection.modelId === 'auto'
-                    ? '当前条件下最低 Token 成本'
-                    : '所选模型 · Token 成本'}
-                </span>
-                <div>
-                  <strong>
-                    {formatMoney(
-                      calculatorQuote?.estimate.total ?? null,
-                      currency,
-                    )}
-                  </strong>
-                  {calculatorQuote && (
-                    <button
-                      className="text-button calculator-quote-link"
-                      onClick={() => setPanel(calculatorQuote.offer)}
-                    >
-                      {calculatorQuote.model.name}
-                      <ChevronRight size={13} />
-                    </button>
-                  )}
-                </div>
-                <div className="channel-with-link">
-                  <p className="calculator-quote-note">
-                    {calculatorReason ??
-                      (calculatorQuote
-                        ? `${channels[calculatorQuote.offer.channel]} · ${calculatorQuote.offer.provider} · ${calculatorQuote.offer.region}`
-                        : '')}
-                  </p>
-                  {calculatorQuote && (
-                    <ChannelLink offer={calculatorQuote.offer} />
-                  )}
-                </div>
-              </div>
-            </div>
-            {advanced && (
-              <div className="advanced-options" id="advanced-options">
-                <div className="advanced-grid">
-                  <NumberField
-                    id="cacheRead"
-                    label="缓存读取（额外用量）"
-                    value={numbers.cacheRead}
-                    onChange={(v) => changeNumber('cacheRead', v)}
-                    small
-                  />
-                  <NumberField
-                    id="cacheWrite"
-                    label="缓存写入（额外用量）"
-                    value={numbers.cacheWrite}
-                    onChange={(v) => changeNumber('cacheWrite', v)}
-                    small
-                  />
-                  <NumberField
-                    id="promptTokens"
-                    label="单次输入长度（选择计费档位）"
-                    value={numbers.promptTokens}
-                    onChange={(v) => changeNumber('promptTokens', v)}
-                    unit="Token"
-                    small
-                  />
-                  <div className="field">
-                    <span className="field-label">缓存写入周期</span>
-                    <Choice
-                      label="缓存写入周期"
-                      value={duration}
-                      options={[
-                        { value: 'default', label: '渠道默认周期' },
-                        { value: '1h', label: '1 小时（须已核验）' },
-                      ]}
-                      onChange={(v) => setDuration(v as 'default' | '1h')}
-                    />
-                  </div>
-                  <div className="field">
-                    <span className="field-label">计费模式</span>
-                    <Choice
-                      label="计费模式"
-                      value={filters.mode}
-                      options={Object.entries(modeNames).map(
-                        ([value, label]) => ({ value, label }),
-                      )}
-                      onChange={(v) => changeFilter({ mode: v as Mode })}
-                    />
-                  </div>
-                  <NumberField
-                    id="fx"
-                    label="参考汇率 · 1 USD ="
-                    value={numbers.fx}
-                    onChange={(v) => changeNumber('fx', v)}
-                    unit="CNY"
-                    small
-                  />
-                </div>
-                <p className="advanced-note">
-                  四类 Token
-                  分别计费，请勿重复填写。累计用量不决定单次上下文档位；缓存存储、充值手续费、税费及工具费不含在估算内。
-                  <a
-                    href={sourceById.get('fx')!.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    汇率来源：ECB · {catalog.fx.date}
-                    <ExternalLink size={11} />
-                  </a>
+                模型对比
+              </button>
+            </nav>
+            <div className="title-row">
+              <div>
+                <h1>
+                  {pageSection === 'compare'
+                    ? '选几个模型，逐项看清。'
+                    : '找到适合你的模型。'}
+                </h1>
+                <p className="subtitle">
+                  {catalog.models.length} 款模型，{Object.keys(channels).length}{' '}
+                  {pageSection === 'compare'
+                    ? '类渠道。并排比较价格、能力与实际调用限制。'
+                    : '类渠道。按你的用量，算清每一笔成本。'}
                 </p>
               </div>
-            )}
-            {!validUsage(usage) && (
-              <p className="input-error" role="alert">
-                请填写非负用量、整数单次输入长度，以及大于 0 的汇率。
-              </p>
-            )}
-            <div className="calculator-note">
-              <Info size={13} />
-              <span>
-                {modeNames[filters.mode]} · 单次输入{' '}
-                {Number.isFinite(usage.promptTokens)
-                  ? usage.promptTokens.toLocaleString()
-                  : '—'}{' '}
-                Token ·{' '}
-                {usage.cacheRead + usage.cacheWrite > 0
-                  ? '已计入缓存用量'
-                  : '未计入缓存'}{' '}
-                · 金额为 Token 费用估算
-              </span>
+              <button
+                className="snapshot-badge"
+                onClick={() => setPanel('sources')}
+              >
+                <span className="dot" />
+                价格快照 · {catalog.snapshotDate.replaceAll('-', '.')}
+                <Info size={13} />
+              </button>
             </div>
-          </section>
-          <Tabs
-            value={view}
-            onValueChange={(v) => {
-              setView(String(v));
-              setPage(1);
-            }}
-            className="result-tabs"
-          >
-            <div className="result-toolbar">
-              <TabsList className="view-tabs">
-                <TabsTrigger value="prices">价格与渠道</TabsTrigger>
-                <TabsTrigger value="capabilities">能力参数</TabsTrigger>
-              </TabsList>
-              <div className="result-count" aria-live="polite">
-                {view === 'prices'
-                  ? `${rows.length} 条报价`
-                  : `${displayRows.length} 款模型`}
-                <span> · {priced.length} 条可测算</span>
-              </div>
-            </div>
-            <section className="panel results-panel">
-              <div className="filters">
-                <div className="search-box">
-                  <Search />
-                  <Input
-                    aria-label="搜索模型或渠道供应商"
-                    placeholder="搜索模型、厂商或供应商"
-                    value={filters.query}
-                    onChange={(e) => changeFilter({ query: e.target.value })}
-                  />
-                  {filters.query && (
-                    <button
-                      aria-label="清除搜索"
-                      className="clear-search"
-                      onClick={() => changeFilter({ query: '' })}
-                    >
-                      <X size={14} />
-                    </button>
-                  )}
-                </div>
-                <Choice
-                  label="筛选厂商"
-                  value={filters.vendor}
-                  options={[
-                    { value: 'all', label: '全部厂商' },
-                    ...vendors.map((v) => ({ value: v, label: v })),
-                  ]}
-                  onChange={(v) => changeFilter({ vendor: v })}
-                />
-                <Choice
-                  label="筛选渠道"
-                  value={filters.channel}
-                  options={[
-                    { value: 'all', label: '全部渠道' },
-                    ...Object.entries(channels).map(([value, label]) => ({
-                      value,
-                      label,
-                    })),
-                  ]}
-                  onChange={(v) => changeFilter({ channel: v })}
-                />
-                <Choice
-                  label="筛选能力"
-                  value={filters.feature}
-                  options={[
-                    { value: 'all', label: '全部能力' },
-                    { value: 'vision', label: '图片理解' },
-                    { value: 'tools', label: '工具调用' },
-                    { value: 'structured', label: '结构化输出' },
-                  ]}
-                  onChange={(v) => changeFilter({ feature: v as Feature })}
-                />
-                <div className="filter-end">
-                  <label className="switch-label" htmlFor="verified">
-                    仅核验报价
-                    <Switch
-                      id="verified"
-                      checked={filters.verifiedOnly}
-                      onCheckedChange={(v) => changeFilter({ verifiedOnly: v })}
-                    />
-                  </label>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="重置全部筛选和用量"
-                    onClick={reset}
-                  >
-                    <RotateCcw size={15} />
-                  </Button>
-                </div>
-              </div>
-              <div className="table-caption">
-                <span>
-                  {view === 'prices'
-                    ? `${currency === 'CNY' ? '人民币' : '美元'} / 百万 Token · 缓存价格独立计费`
-                    : '规格为模型参考；渠道实际限制见详情。AA 评测配置各异。'}
-                </span>
-                <div className="sort-picker">
-                  <Choice
-                    label="排序字段"
-                    value={filters.sort}
-                    options={Object.entries(sortLabels).map(
-                      ([value, label]) => ({
-                        value,
-                        label:
-                          value === 'context' && view === 'capabilities'
-                            ? '参考上下文'
-                            : label,
-                      }),
-                    )}
-                    onChange={(v) =>
-                      changeFilter({
-                        sort: v as SortKey,
-                        direction: ['score', 'context', 'speed'].includes(v)
-                          ? 'desc'
-                          : 'asc',
-                      })
-                    }
-                  />
+            <div hidden={pageSection !== 'overview'}>
+              <section
+                className="panel calculator"
+                aria-labelledby="calc-title"
+              >
+                <div className="calculator-heading">
+                  <div className="section-label" id="calc-title">
+                    <Calculator size={17} />
+                    估算你的用量成本
+                  </div>
                   <button
-                    aria-label={
-                      filters.direction === 'asc' ? '切换为降序' : '切换为升序'
-                    }
-                    onClick={() =>
-                      changeFilter({
-                        direction: filters.direction === 'asc' ? 'desc' : 'asc',
-                      })
-                    }
+                    className="text-button"
+                    aria-expanded={advanced}
+                    aria-controls="advanced-options"
+                    onClick={() => setAdvanced(!advanced)}
                   >
-                    {filters.direction === 'asc' ? (
-                      <ArrowDown size={15} />
-                    ) : (
-                      <ArrowUp size={15} />
-                    )}
+                    <SlidersHorizontal size={14} />
+                    高级设置
+                    <ChevronRight
+                      size={13}
+                      className={advanced ? 'rotate' : ''}
+                    />
                   </button>
                 </div>
-              </div>
-              <TabsContent value="prices">
-                <Table className="price-table">
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="rank-cell">#</TableHead>
-                      <TableHead>模型</TableHead>
-                      <TableHead>渠道 / 上游</TableHead>
-                      <TableHead
-                        className="num"
-                        aria-sort={
-                          filters.sort === 'input'
-                            ? filters.direction === 'asc'
-                              ? 'ascending'
-                              : 'descending'
-                            : 'none'
+                <div className="calculator-targets">
+                  <div className="field">
+                    <span className="field-label">测算模型</span>
+                    <Choice
+                      label="测算模型"
+                      value={calculatorSelection.modelId}
+                      options={[
+                        { value: 'auto', label: '自动比较最低价' },
+                        ...catalog.models.map((m) => ({
+                          value: m.id,
+                          label: `${m.name} · ${m.vendor}`,
+                        })),
+                      ]}
+                      onChange={(modelId) =>
+                        setCalculatorSelection({ modelId, routeKey: 'auto' })
+                      }
+                    />
+                  </div>
+                  {calculatorSelection.modelId !== 'auto' && (
+                    <div className="field">
+                      <span className="field-label">调用渠道 / 上游</span>
+                      <Choice
+                        label="测算渠道"
+                        value={calculatorSelection.routeKey}
+                        options={[
+                          { value: 'auto', label: '自动选择此模型最低价渠道' },
+                          ...calculatorRoutes.map((o) => ({
+                            value: calculatorRouteKey(o),
+                            label: `${channels[o.channel]} · ${o.provider} · ${o.region}`,
+                          })),
+                        ]}
+                        onChange={(routeKey) =>
+                          setCalculatorSelection((p) => ({ ...p, routeKey }))
                         }
-                      >
-                        {sortHeader('input', '输入')}
-                      </TableHead>
-                      <TableHead
-                        className="num"
-                        aria-sort={
-                          filters.sort === 'output'
-                            ? filters.direction === 'asc'
-                              ? 'ascending'
-                              : 'descending'
-                            : 'none'
-                        }
-                      >
-                        {sortHeader('output', '输出')}
-                      </TableHead>
-                      <TableHead className="num">缓存读取 / 写入</TableHead>
-                      <TableHead
-                        className="num"
-                        aria-sort={
-                          filters.sort === 'cost'
-                            ? filters.direction === 'asc'
-                              ? 'ascending'
-                              : 'descending'
-                            : 'none'
-                        }
-                      >
-                        {sortHeader('cost', '估算成本')}
-                      </TableHead>
-                      <TableHead>
-                        <span className="sr-only">详情</span>
-                      </TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {priceVisible.map((r, i) => {
-                      const p = r.estimate.tier;
-                      const price = (n: number | null | undefined) =>
-                        formatMoney(
-                          convert(
-                            n ?? null,
-                            r.offer.currency,
-                            currency,
-                            usage.fx,
-                          ),
-                          currency,
-                        );
-                      return (
-                        <TableRow key={r.offer.id}>
-                          <TableCell className="rank-cell">
-                            {(activePage - 1) * PAGE_SIZE + i + 1}
-                          </TableCell>
-                          <TableCell>
-                            <ModelLabel
-                              model={r.model}
-                              onClick={() => setPanel(r.offer)}
-                            />
-                            <div className="mobile-rates">
-                              <span>
-                                {channels[r.offer.channel]} ·{' '}
-                                {r.offer.channel === 'openrouter'
-                                  ? r.offer.provider
-                                  : r.offer.region}
-                                <ChannelLink offer={r.offer} />
-                              </span>
-                              <span>
-                                输入 {price(p?.input)} / 输出 {price(p?.output)}
-                              </span>
-                              {!r.offer.verified && (
-                                <span>参考价格 · 待核验</span>
-                              )}
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <div className="channel-with-link">
-                              <span
-                                className={`channel-pill ${r.offer.channel === 'official' ? 'official' : ''}`}
-                              >
-                                {channels[r.offer.channel]}
-                              </span>
-                              <ChannelLink offer={r.offer} />
-                            </div>
-                            <span className="model-id">
-                              {r.offer.channel === 'openrouter'
-                                ? r.offer.provider
-                                : r.offer.region}
-                            </span>
-                          </TableCell>
-                          <TableCell className="num">
-                            {price(p?.input)}
-                            {!r.offer.verified && (
-                              <small className="unverified-label">
-                                参考 / 待核验
-                              </small>
-                            )}
-                          </TableCell>
-                          <TableCell className="num">
-                            {price(p?.output)}
-                          </TableCell>
-                          <TableCell className="num cache-cell">
-                            <span>{price(p?.cacheRead)}</span>
-                            <small>
-                              {price(
-                                duration === '1h'
-                                  ? p?.cacheWrite1h
-                                  : p?.cacheWrite,
-                              )}
-                            </small>
-                          </TableCell>
-                          <TableCell className="num">
-                            <strong
-                              className={
-                                r.estimate.total !== null
-                                  ? 'cost'
-                                  : 'unavailable-cost'
-                              }
-                            >
-                              {formatMoney(r.estimate.total, currency)}
-                            </strong>
-                            <small className="cost-note">
-                              {r.estimate.reason ??
-                                (r.offer.mode === 'offpeak'
-                                  ? '仅适用谷时'
-                                  : r.offer.channel === 'openrouter'
-                                    ? '指定上游 · 不含充值费'
-                                    : r.estimate.tier?.from
-                                      ? '长上下文档'
-                                      : '所选累计用量')}
-                            </small>
-                          </TableCell>
-                          <TableCell className="detail-cell">
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label={`查看 ${r.model.name} ${channels[r.offer.channel]} ${r.offer.provider} 详情`}
-                              onClick={() => setPanel(r.offer)}
-                            >
-                              <ChevronRight size={17} />
-                            </Button>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })}
-                  </TableBody>
-                </Table>
-              </TabsContent>
-              <TabsContent value="capabilities">
-                <Table className="price-table capability-table">
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>模型</TableHead>
-                      <TableHead className="num">参考上下文</TableHead>
-                      <TableHead className="num">最大输出</TableHead>
-                      <TableHead>图片</TableHead>
-                      <TableHead>工具调用</TableHead>
-                      <TableHead>结构化</TableHead>
-                      <TableHead className="num">
-                        {sortHeader('score', 'AA 指数')}
-                      </TableHead>
-                      <TableHead className="num">
-                        {sortHeader('speed', 'AA 参考速度')}
-                      </TableHead>
-                      <TableHead />
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {modelVisible.map((r) => {
-                      const benchmark = comparableBenchmark(r.model);
-                      return (
-                        <TableRow key={r.model.id}>
-                          <TableCell>
-                            <ModelLabel
-                              model={r.model}
-                              onClick={() => setPanel(r.offer)}
-                            />
-                          </TableCell>
-                          <TableCell className="num">
-                            {formatTokens(r.model.context)}
-                          </TableCell>
-                          <TableCell className="num">
-                            {formatTokens(r.model.maxOutput)}
-                          </TableCell>
-                          <TableCell>
-                            <FeatureMark value={r.model.vision} />
-                          </TableCell>
-                          <TableCell>
-                            <FeatureMark value={r.model.tools} />
-                          </TableCell>
-                          <TableCell>
-                            <FeatureMark value={r.model.structured} />
-                          </TableCell>
-                          <TableCell className="num">
-                            <strong>
-                              {benchmark ? benchmark.score.toFixed(1) : '—'}
-                            </strong>
-                            <small className="cost-note">
-                              {benchmark
-                                ? benchmark.setting
-                                    .replace(r.model.name, '')
-                                    .replace(/^[ ()]+|[ ()]+$/g, '')
-                                : r.model.benchmark
-                                  ? '评测配置不可比，见详情'
-                                  : '暂无同版评测'}
-                            </small>
-                          </TableCell>
-                          <TableCell className="num">
-                            {benchmark?.speed
-                              ? `${benchmark.speed.toFixed(1)} t/s`
-                              : '—'}
-                          </TableCell>
-                          <TableCell>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label={`查看 ${r.model.name} 能力来源`}
-                              onClick={() => setPanel(r.offer)}
-                            >
-                              <ChevronRight size={17} />
-                            </Button>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })}
-                  </TableBody>
-                </Table>
-              </TabsContent>
-              {!visible.length && (
-                <Empty className="empty-state">
-                  <EmptyHeader>
-                    <Search size={28} />
-                    <EmptyTitle>没有符合条件的记录</EmptyTitle>
-                    <EmptyDescription>
-                      试试其他厂商、渠道或计费模式；只有已核验支持的型号会出现在能力筛选中。
-                    </EmptyDescription>
-                  </EmptyHeader>
-                  <Button variant="outline" onClick={reset}>
-                    重置筛选
-                  </Button>
-                </Empty>
-              )}
-              <div className="pagination-row">
-                <span>
-                  {displayRows.length
-                    ? `${(activePage - 1) * PAGE_SIZE + 1}–${Math.min(activePage * PAGE_SIZE, displayRows.length)}`
-                    : '0'}{' '}
-                  / {displayRows.length}
-                </span>
-                <Pagination aria-label="报价表分页">
-                  <PaginationContent>
-                    <PaginationItem>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        disabled={activePage <= 1}
-                        aria-label="上一页"
-                        onClick={() => setPage(activePage - 1)}
-                      >
-                        <ChevronLeft size={16} />
-                      </Button>
-                    </PaginationItem>
-                    <PaginationItem>
-                      <span className="page-indicator">
-                        {activePage} / {totalPages}
-                      </span>
-                    </PaginationItem>
-                    <PaginationItem>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        disabled={activePage >= totalPages}
-                        aria-label="下一页"
-                        onClick={() => setPage(activePage + 1)}
-                      >
-                        <ChevronRight size={16} />
-                      </Button>
-                    </PaginationItem>
-                  </PaginationContent>
-                </Pagination>
-              </div>
-            </section>
-          </Tabs>
-        </div>
-        <div hidden={pageSection !== 'compare'}>
-          <ModelComparison
-            usage={usage}
-            mode={filters.mode}
-            active={pageSection === 'compare'}
-            onOfferDetails={setPanel}
-            usageControls={
-              <>
-                <div className="advanced-grid">
+                      />
+                    </div>
+                  )}
+                  <p className="calculator-selection-note">
+                    {calculatorSelection.modelId === 'auto'
+                      ? '从下方筛选结果中比较最低费用。'
+                      : '按所选模型与渠道测算；下方价格榜仍可独立筛选。'}
+                  </p>
+                </div>
+                <div className="calc-row">
                   <NumberField
-                    id="compare-input"
+                    id="input"
                     label="普通输入"
                     value={numbers.input}
                     onChange={(v) => changeNumber('input', v)}
-                    small
                   />
+                  <span className="math-plus">+</span>
                   <NumberField
-                    id="compare-output"
+                    id="output"
                     label="计费输出 · 含思考 Token"
                     value={numbers.output}
                     onChange={(v) => changeNumber('output', v)}
-                    small
                   />
-                  <NumberField
-                    id="compare-cache-read"
-                    label="缓存读取（额外用量）"
-                    value={numbers.cacheRead}
-                    onChange={(v) => changeNumber('cacheRead', v)}
-                    small
-                  />
-                  <NumberField
-                    id="compare-cache-write"
-                    label="缓存写入（额外用量）"
-                    value={numbers.cacheWrite}
-                    onChange={(v) => changeNumber('cacheWrite', v)}
-                    small
-                  />
-                  <NumberField
-                    id="compare-prompt"
-                    label="单次输入长度（计费档位）"
-                    value={numbers.promptTokens}
-                    onChange={(v) => changeNumber('promptTokens', v)}
-                    unit="Token"
-                    small
-                  />
-                  <div className="field">
-                    <span className="field-label">计费模式</span>
-                    <Choice
-                      label="对比计费模式"
-                      value={filters.mode}
-                      options={Object.entries(modeNames).map(
-                        ([value, label]) => ({ value, label }),
-                      )}
-                      onChange={(v) => changeFilter({ mode: v as Mode })}
-                    />
-                  </div>
-                  <div className="field">
-                    <span className="field-label">缓存写入周期</span>
-                    <Choice
-                      label="对比缓存写入周期"
-                      value={duration}
+                  <div className="preset-field">
+                    <span className="field-label">输入 : 输出</span>
+                    <Segments
+                      label="用量预设"
+                      value={preset}
                       options={[
-                        { value: 'default', label: '渠道默认周期' },
-                        { value: '1h', label: '1 小时（须已核验）' },
+                        { value: '1:1', label: '1 : 1' },
+                        { value: '4:1', label: '4 : 1' },
+                        { value: '10:1', label: '10 : 1' },
                       ]}
-                      onChange={(v) => setDuration(v as 'default' | '1h')}
+                      onChange={(v) => {
+                        setNumbers((p) => ({
+                          ...p,
+                          input: '1',
+                          output:
+                            v === '4:1' ? '0.25' : v === '10:1' ? '0.1' : '1',
+                          cacheRead: '0',
+                          cacheWrite: '0',
+                        }));
+                        setPage(1);
+                      }}
                     />
                   </div>
-                  <NumberField
-                    id="compare-fx"
-                    label="参考汇率 · 1 USD ="
-                    value={numbers.fx}
-                    onChange={(v) => changeNumber('fx', v)}
-                    unit="CNY"
-                    small
-                  />
-                </div>
-                <p className="advanced-note">
-                  用量设置与价格总览同步。普通输入、计费输出、缓存读取、缓存写入互不重叠；工具费、缓存存储、税费及充值手续费未计入。
-                  <a
-                    href={sourceById.get('fx')!.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <div
+                    className="calculator-result"
+                    aria-live="polite"
+                    aria-atomic="true"
                   >
-                    汇率来源：ECB · {catalog.fx.date}
-                    <ExternalLink size={11} />
-                  </a>
-                </p>
+                    <span className="field-label">
+                      {calculatorSelection.modelId === 'auto'
+                        ? '当前条件下最低 Token 成本'
+                        : '所选模型 · Token 成本'}
+                    </span>
+                    <div>
+                      <strong>
+                        {formatMoney(
+                          calculatorQuote?.estimate.total ?? null,
+                          currency,
+                        )}
+                      </strong>
+                      {calculatorQuote && (
+                        <button
+                          className="text-button calculator-quote-link"
+                          onClick={() => setPanel(calculatorQuote.offer)}
+                        >
+                          {calculatorQuote.model.name}
+                          <ChevronRight size={13} />
+                        </button>
+                      )}
+                    </div>
+                    <div className="channel-with-link">
+                      <p className="calculator-quote-note">
+                        {calculatorReason ??
+                          (calculatorQuote
+                            ? `${channels[calculatorQuote.offer.channel]} · ${calculatorQuote.offer.provider} · ${calculatorQuote.offer.region}`
+                            : '')}
+                      </p>
+                      {calculatorQuote && (
+                        <ChannelLink offer={calculatorQuote.offer} />
+                      )}
+                    </div>
+                  </div>
+                </div>
+                {advanced && (
+                  <div className="advanced-options" id="advanced-options">
+                    <div className="advanced-grid">
+                      <NumberField
+                        id="cacheRead"
+                        label="缓存读取（额外用量）"
+                        value={numbers.cacheRead}
+                        onChange={(v) => changeNumber('cacheRead', v)}
+                        small
+                      />
+                      <NumberField
+                        id="cacheWrite"
+                        label="缓存写入（额外用量）"
+                        value={numbers.cacheWrite}
+                        onChange={(v) => changeNumber('cacheWrite', v)}
+                        small
+                      />
+                      <NumberField
+                        id="promptTokens"
+                        label="单次输入长度（选择计费档位）"
+                        value={numbers.promptTokens}
+                        onChange={(v) => changeNumber('promptTokens', v)}
+                        unit="Token"
+                        small
+                      />
+                      <div className="field">
+                        <span className="field-label">缓存写入周期</span>
+                        <Choice
+                          label="缓存写入周期"
+                          value={duration}
+                          options={[
+                            { value: 'default', label: '渠道默认周期' },
+                            { value: '1h', label: '1 小时（须已核验）' },
+                          ]}
+                          onChange={(v) => setDuration(v as 'default' | '1h')}
+                        />
+                      </div>
+                      <div className="field">
+                        <span className="field-label">计费模式</span>
+                        <Choice
+                          label="计费模式"
+                          value={filters.mode}
+                          options={Object.entries(modeNames).map(
+                            ([value, label]) => ({ value, label }),
+                          )}
+                          onChange={(v) => changeFilter({ mode: v as Mode })}
+                        />
+                      </div>
+                      <NumberField
+                        id="fx"
+                        label="参考汇率 · 1 USD ="
+                        value={numbers.fx}
+                        onChange={(v) => changeNumber('fx', v)}
+                        unit="CNY"
+                        small
+                      />
+                    </div>
+                    <p className="advanced-note">
+                      四类 Token
+                      分别计费，请勿重复填写。累计用量不决定单次上下文档位；缓存存储、充值手续费、税费及工具费不含在估算内。
+                      <a
+                        href={sourceById.get('fx')!.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        汇率来源：ECB · {catalog.fx.date}
+                        <ExternalLink size={11} />
+                      </a>
+                    </p>
+                  </div>
+                )}
                 {!validUsage(usage) && (
                   <p className="input-error" role="alert">
                     请填写非负用量、整数单次输入长度，以及大于 0 的汇率。
                   </p>
                 )}
-              </>
-            }
-          />
-        </div>
-        <footer className="page-footer">
-          <p>
-            1M = 1,000,000 Token，不等于字数。相同文本在不同模型中的 Token
-            数可能不同。报价是 {catalog.snapshotDate} 核验快照。
-          </p>
-          <button className="text-button" onClick={() => setPanel('sources')}>
-            查看计费口径与全部来源
-            <ArrowUpRight size={14} />
-          </button>
-        </footer>
+                <div className="calculator-note">
+                  <Info size={13} />
+                  <span>
+                    {modeNames[filters.mode]} · 单次输入{' '}
+                    {Number.isFinite(usage.promptTokens)
+                      ? usage.promptTokens.toLocaleString()
+                      : '—'}{' '}
+                    Token ·{' '}
+                    {usage.cacheRead + usage.cacheWrite > 0
+                      ? '已计入缓存用量'
+                      : '未计入缓存'}{' '}
+                    · 金额为 Token 费用估算
+                  </span>
+                </div>
+              </section>
+              <Tabs
+                value={view}
+                onValueChange={(v) => {
+                  setView(String(v));
+                  setPage(1);
+                }}
+                className="result-tabs"
+              >
+                <div className="result-toolbar">
+                  <TabsList className="view-tabs">
+                    <TabsTrigger value="prices">价格与渠道</TabsTrigger>
+                    <TabsTrigger value="capabilities">能力参数</TabsTrigger>
+                  </TabsList>
+                  <div className="result-count" aria-live="polite">
+                    {view === 'prices'
+                      ? `${rows.length} 条报价`
+                      : `${displayRows.length} 款模型`}
+                    <span> · {priced.length} 条可测算</span>
+                  </div>
+                </div>
+                <section className="panel results-panel">
+                  <div className="filters">
+                    <div className="search-box">
+                      <Search />
+                      <Input
+                        aria-label="搜索模型或渠道供应商"
+                        placeholder="搜索模型、厂商或供应商"
+                        value={filters.query}
+                        onChange={(e) =>
+                          changeFilter({ query: e.target.value })
+                        }
+                      />
+                      {filters.query && (
+                        <button
+                          aria-label="清除搜索"
+                          className="clear-search"
+                          onClick={() => changeFilter({ query: '' })}
+                        >
+                          <X size={14} />
+                        </button>
+                      )}
+                    </div>
+                    <Choice
+                      label="筛选厂商"
+                      value={filters.vendor}
+                      options={[
+                        { value: 'all', label: '全部厂商' },
+                        ...vendors.map((v) => ({ value: v, label: v })),
+                      ]}
+                      onChange={(v) => changeFilter({ vendor: v })}
+                    />
+                    <Choice
+                      label="筛选渠道"
+                      value={filters.channel}
+                      options={[
+                        { value: 'all', label: '全部渠道' },
+                        ...Object.entries(channels).map(([value, label]) => ({
+                          value,
+                          label,
+                        })),
+                      ]}
+                      onChange={(v) => changeFilter({ channel: v })}
+                    />
+                    <Choice
+                      label="筛选能力"
+                      value={filters.feature}
+                      options={[
+                        { value: 'all', label: '全部能力' },
+                        { value: 'vision', label: '图片理解' },
+                        { value: 'tools', label: '工具调用' },
+                        { value: 'structured', label: '结构化输出' },
+                      ]}
+                      onChange={(v) => changeFilter({ feature: v as Feature })}
+                    />
+                    <div className="filter-end">
+                      <label className="switch-label" htmlFor="verified">
+                        仅核验报价
+                        <Switch
+                          id="verified"
+                          checked={filters.verifiedOnly}
+                          onCheckedChange={(v) =>
+                            changeFilter({ verifiedOnly: v })
+                          }
+                        />
+                      </label>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label="重置全部筛选和用量"
+                        onClick={reset}
+                      >
+                        <RotateCcw size={15} />
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="table-caption">
+                    <span>
+                      {view === 'prices'
+                        ? `${currency === 'CNY' ? '人民币' : '美元'} / 百万 Token · 缓存价格独立计费`
+                        : '规格为模型参考；渠道实际限制见详情。AA 评测配置各异。'}
+                    </span>
+                    <div className="sort-picker">
+                      <Choice
+                        label="排序字段"
+                        value={filters.sort}
+                        options={Object.entries(sortLabels).map(
+                          ([value, label]) => ({
+                            value,
+                            label:
+                              value === 'context' && view === 'capabilities'
+                                ? '参考上下文'
+                                : label,
+                          }),
+                        )}
+                        onChange={(v) =>
+                          changeFilter({
+                            sort: v as SortKey,
+                            direction: ['score', 'context', 'speed'].includes(v)
+                              ? 'desc'
+                              : 'asc',
+                          })
+                        }
+                      />
+                      <button
+                        aria-label={
+                          filters.direction === 'asc'
+                            ? '切换为降序'
+                            : '切换为升序'
+                        }
+                        onClick={() =>
+                          changeFilter({
+                            direction:
+                              filters.direction === 'asc' ? 'desc' : 'asc',
+                          })
+                        }
+                      >
+                        {filters.direction === 'asc' ? (
+                          <ArrowDown size={15} />
+                        ) : (
+                          <ArrowUp size={15} />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                  <TabsContent value="prices">
+                    <Table className="price-table">
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead className="rank-cell">#</TableHead>
+                          <TableHead>模型</TableHead>
+                          <TableHead>渠道 / 上游</TableHead>
+                          <TableHead
+                            className="num"
+                            aria-sort={
+                              filters.sort === 'input'
+                                ? filters.direction === 'asc'
+                                  ? 'ascending'
+                                  : 'descending'
+                                : 'none'
+                            }
+                          >
+                            {sortHeader('input', '输入')}
+                          </TableHead>
+                          <TableHead
+                            className="num"
+                            aria-sort={
+                              filters.sort === 'output'
+                                ? filters.direction === 'asc'
+                                  ? 'ascending'
+                                  : 'descending'
+                                : 'none'
+                            }
+                          >
+                            {sortHeader('output', '输出')}
+                          </TableHead>
+                          <TableHead className="num">缓存读取 / 写入</TableHead>
+                          <TableHead
+                            className="num"
+                            aria-sort={
+                              filters.sort === 'cost'
+                                ? filters.direction === 'asc'
+                                  ? 'ascending'
+                                  : 'descending'
+                                : 'none'
+                            }
+                          >
+                            {sortHeader('cost', '估算成本')}
+                          </TableHead>
+                          <TableHead>
+                            <span className="sr-only">详情</span>
+                          </TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {priceVisible.map((r, i) => {
+                          const p = r.estimate.tier;
+                          const price = (n: number | null | undefined) =>
+                            formatMoney(
+                              convert(
+                                n ?? null,
+                                r.offer.currency,
+                                currency,
+                                usage.fx,
+                              ),
+                              currency,
+                            );
+                          return (
+                            <TableRow key={r.offer.id}>
+                              <TableCell className="rank-cell">
+                                {(activePage - 1) * PAGE_SIZE + i + 1}
+                              </TableCell>
+                              <TableCell>
+                                <ModelLabel
+                                  model={r.model}
+                                  onClick={() => setPanel(r.offer)}
+                                />
+                                <div className="mobile-rates">
+                                  <span>
+                                    {channels[r.offer.channel]} ·{' '}
+                                    {r.offer.channel === 'openrouter'
+                                      ? r.offer.provider
+                                      : r.offer.region}
+                                    <ChannelLink offer={r.offer} />
+                                  </span>
+                                  <span>
+                                    输入 {price(p?.input)} / 输出{' '}
+                                    {price(p?.output)}
+                                  </span>
+                                  {!r.offer.verified && (
+                                    <span>参考价格 · 待核验</span>
+                                  )}
+                                </div>
+                              </TableCell>
+                              <TableCell>
+                                <div className="channel-with-link">
+                                  <span
+                                    className={`channel-pill ${r.offer.channel === 'official' ? 'official' : ''}`}
+                                  >
+                                    {channels[r.offer.channel]}
+                                  </span>
+                                  <ChannelLink offer={r.offer} />
+                                </div>
+                                <span className="model-id">
+                                  {r.offer.channel === 'openrouter'
+                                    ? r.offer.provider
+                                    : r.offer.region}
+                                </span>
+                              </TableCell>
+                              <TableCell className="num">
+                                {price(p?.input)}
+                                {!r.offer.verified && (
+                                  <small className="unverified-label">
+                                    参考 / 待核验
+                                  </small>
+                                )}
+                              </TableCell>
+                              <TableCell className="num">
+                                {price(p?.output)}
+                              </TableCell>
+                              <TableCell className="num cache-cell">
+                                <span>{price(p?.cacheRead)}</span>
+                                <small>
+                                  {price(
+                                    duration === '1h'
+                                      ? p?.cacheWrite1h
+                                      : p?.cacheWrite,
+                                  )}
+                                </small>
+                              </TableCell>
+                              <TableCell className="num">
+                                <strong
+                                  className={
+                                    r.estimate.total !== null
+                                      ? 'cost'
+                                      : 'unavailable-cost'
+                                  }
+                                >
+                                  {formatMoney(r.estimate.total, currency)}
+                                </strong>
+                                <small className="cost-note">
+                                  {r.estimate.reason ??
+                                    (r.offer.mode === 'offpeak'
+                                      ? '仅适用谷时'
+                                      : r.offer.channel === 'openrouter'
+                                        ? '指定上游 · 不含充值费'
+                                        : r.estimate.tier?.from
+                                          ? '长上下文档'
+                                          : '所选累计用量')}
+                                </small>
+                              </TableCell>
+                              <TableCell className="detail-cell">
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  aria-label={`查看 ${r.model.name} ${channels[r.offer.channel]} ${r.offer.provider} 详情`}
+                                  onClick={() => setPanel(r.offer)}
+                                >
+                                  <ChevronRight size={17} />
+                                </Button>
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                      </TableBody>
+                    </Table>
+                  </TabsContent>
+                  <TabsContent value="capabilities">
+                    <Table className="price-table capability-table">
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>模型</TableHead>
+                          <TableHead className="num">参考上下文</TableHead>
+                          <TableHead className="num">最大输出</TableHead>
+                          <TableHead>图片</TableHead>
+                          <TableHead>工具调用</TableHead>
+                          <TableHead>结构化</TableHead>
+                          <TableHead className="num">
+                            {sortHeader('score', 'AA 指数')}
+                          </TableHead>
+                          <TableHead className="num">
+                            {sortHeader('speed', 'AA 参考速度')}
+                          </TableHead>
+                          <TableHead />
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {modelVisible.map((r) => {
+                          const benchmark = comparableBenchmark(r.model);
+                          return (
+                            <TableRow key={r.model.id}>
+                              <TableCell>
+                                <ModelLabel
+                                  model={r.model}
+                                  onClick={() => setPanel(r.offer)}
+                                />
+                              </TableCell>
+                              <TableCell className="num">
+                                {formatTokens(r.model.context)}
+                              </TableCell>
+                              <TableCell className="num">
+                                {formatTokens(r.model.maxOutput)}
+                              </TableCell>
+                              <TableCell>
+                                <FeatureMark value={r.model.vision} />
+                              </TableCell>
+                              <TableCell>
+                                <FeatureMark value={r.model.tools} />
+                              </TableCell>
+                              <TableCell>
+                                <FeatureMark value={r.model.structured} />
+                              </TableCell>
+                              <TableCell className="num">
+                                <strong>
+                                  {benchmark ? benchmark.score.toFixed(1) : '—'}
+                                </strong>
+                                <small className="cost-note">
+                                  {benchmark
+                                    ? benchmark.setting
+                                        .replace(r.model.name, '')
+                                        .replace(/^[ ()]+|[ ()]+$/g, '')
+                                    : r.model.benchmark
+                                      ? '评测配置不可比，见详情'
+                                      : '暂无同版评测'}
+                                </small>
+                              </TableCell>
+                              <TableCell className="num">
+                                {benchmark?.speed
+                                  ? `${benchmark.speed.toFixed(1)} t/s`
+                                  : '—'}
+                              </TableCell>
+                              <TableCell>
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  aria-label={`查看 ${r.model.name} 能力来源`}
+                                  onClick={() => setPanel(r.offer)}
+                                >
+                                  <ChevronRight size={17} />
+                                </Button>
+                              </TableCell>
+                            </TableRow>
+                          );
+                        })}
+                      </TableBody>
+                    </Table>
+                  </TabsContent>
+                  {!visible.length && (
+                    <Empty className="empty-state">
+                      <EmptyHeader>
+                        <Search size={28} />
+                        <EmptyTitle>没有符合条件的记录</EmptyTitle>
+                        <EmptyDescription>
+                          试试其他厂商、渠道或计费模式；只有已核验支持的型号会出现在能力筛选中。
+                        </EmptyDescription>
+                      </EmptyHeader>
+                      <Button variant="outline" onClick={reset}>
+                        重置筛选
+                      </Button>
+                    </Empty>
+                  )}
+                  <div className="pagination-row">
+                    <span>
+                      {displayRows.length
+                        ? `${(activePage - 1) * PAGE_SIZE + 1}–${Math.min(activePage * PAGE_SIZE, displayRows.length)}`
+                        : '0'}{' '}
+                      / {displayRows.length}
+                    </span>
+                    <Pagination aria-label="报价表分页">
+                      <PaginationContent>
+                        <PaginationItem>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            disabled={activePage <= 1}
+                            aria-label="上一页"
+                            onClick={() => setPage(activePage - 1)}
+                          >
+                            <ChevronLeft size={16} />
+                          </Button>
+                        </PaginationItem>
+                        <PaginationItem>
+                          <span className="page-indicator">
+                            {activePage} / {totalPages}
+                          </span>
+                        </PaginationItem>
+                        <PaginationItem>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            disabled={activePage >= totalPages}
+                            aria-label="下一页"
+                            onClick={() => setPage(activePage + 1)}
+                          >
+                            <ChevronRight size={16} />
+                          </Button>
+                        </PaginationItem>
+                      </PaginationContent>
+                    </Pagination>
+                  </div>
+                </section>
+              </Tabs>
+            </div>
+            <div hidden={pageSection !== 'compare'}>
+              <ModelComparison
+                usage={usage}
+                mode={filters.mode}
+                active={category === 'text' && pageSection === 'compare'}
+                onOfferDetails={setPanel}
+                usageControls={
+                  <>
+                    <div className="advanced-grid">
+                      <NumberField
+                        id="compare-input"
+                        label="普通输入"
+                        value={numbers.input}
+                        onChange={(v) => changeNumber('input', v)}
+                        small
+                      />
+                      <NumberField
+                        id="compare-output"
+                        label="计费输出 · 含思考 Token"
+                        value={numbers.output}
+                        onChange={(v) => changeNumber('output', v)}
+                        small
+                      />
+                      <NumberField
+                        id="compare-cache-read"
+                        label="缓存读取（额外用量）"
+                        value={numbers.cacheRead}
+                        onChange={(v) => changeNumber('cacheRead', v)}
+                        small
+                      />
+                      <NumberField
+                        id="compare-cache-write"
+                        label="缓存写入（额外用量）"
+                        value={numbers.cacheWrite}
+                        onChange={(v) => changeNumber('cacheWrite', v)}
+                        small
+                      />
+                      <NumberField
+                        id="compare-prompt"
+                        label="单次输入长度（计费档位）"
+                        value={numbers.promptTokens}
+                        onChange={(v) => changeNumber('promptTokens', v)}
+                        unit="Token"
+                        small
+                      />
+                      <div className="field">
+                        <span className="field-label">计费模式</span>
+                        <Choice
+                          label="对比计费模式"
+                          value={filters.mode}
+                          options={Object.entries(modeNames).map(
+                            ([value, label]) => ({ value, label }),
+                          )}
+                          onChange={(v) => changeFilter({ mode: v as Mode })}
+                        />
+                      </div>
+                      <div className="field">
+                        <span className="field-label">缓存写入周期</span>
+                        <Choice
+                          label="对比缓存写入周期"
+                          value={duration}
+                          options={[
+                            { value: 'default', label: '渠道默认周期' },
+                            { value: '1h', label: '1 小时（须已核验）' },
+                          ]}
+                          onChange={(v) => setDuration(v as 'default' | '1h')}
+                        />
+                      </div>
+                      <NumberField
+                        id="compare-fx"
+                        label="参考汇率 · 1 USD ="
+                        value={numbers.fx}
+                        onChange={(v) => changeNumber('fx', v)}
+                        unit="CNY"
+                        small
+                      />
+                    </div>
+                    <p className="advanced-note">
+                      用量设置与价格总览同步。普通输入、计费输出、缓存读取、缓存写入互不重叠；工具费、缓存存储、税费及充值手续费未计入。
+                      <a
+                        href={sourceById.get('fx')!.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        汇率来源：ECB · {catalog.fx.date}
+                        <ExternalLink size={11} />
+                      </a>
+                    </p>
+                    {!validUsage(usage) && (
+                      <p className="input-error" role="alert">
+                        请填写非负用量、整数单次输入长度，以及大于 0 的汇率。
+                      </p>
+                    )}
+                  </>
+                }
+              />
+            </div>
+            <footer className="page-footer">
+              <p>
+                1M = 1,000,000 Token，不等于字数。相同文本在不同模型中的 Token
+                数可能不同。报价是 {catalog.snapshotDate} 核验快照。
+              </p>
+              <button
+                className="text-button"
+                onClick={() => setPanel('sources')}
+              >
+                查看计费口径与全部来源
+                <ArrowUpRight size={14} />
+              </button>
+            </footer>
+          </TabsContent>
+          {(['image', 'video'] as const).map((kind) => (
+            <TabsContent value={kind} key={kind}>
+              <GenerationPrices
+                kind={kind}
+                currency={currency}
+                fx={
+                  Number.isFinite(usage.fx) && usage.fx > 0
+                    ? usage.fx
+                    : catalog.fx.usdCny
+                }
+              />
+            </TabsContent>
+          ))}
+        </Tabs>
       </main>
       <Sheet
         open={panel !== null}
@@ -1632,7 +1680,10 @@ function OfferDetail({
             </div>
             <div>
               <dt>核验日期</dt>
-              <dd>{catalog.snapshotDate}</dd>
+              <dd>
+                {sourceById.get(offer.sourceIds[0])?.checkedAt ??
+                  '暂无可靠数据'}
+              </dd>
             </div>
             <div>
               <dt>渠道上下文</dt>

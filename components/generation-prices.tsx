@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
 import offers from '@/data/generation.json';
+import releases from '@/data/generation-releases.json';
+import { NativeSelect } from '@/components/ui/native-select';
 import type { Currency } from '@/lib/catalog';
 import { catalog } from '@/lib/catalog';
 import { convert } from '@/lib/pricing';
@@ -23,6 +25,9 @@ interface GenerationOffer {
   checkedAt: string;
 }
 const catalogRows: GenerationOffer[] = offers;
+const releaseByModel: Partial<
+  Record<string, { date: string; source: string }>
+> = releases;
 
 export function GenerationPrices({
   kind,
@@ -36,7 +41,8 @@ export function GenerationPrices({
   const [query, setQuery] = useState('');
   const [unitFilter, setUnitFilter] = useState('');
   const [vendor, setVendor] = useState('');
-  const [descending, setDescending] = useState(false);
+  const [sort, setSort] = useState('price-asc');
+  const byDate = sort.startsWith('date-');
   const all = catalogRows.filter((row) => row.kind === kind);
   const vendors = [...new Set(all.map((row) => row.vendor))];
   const units = [...new Set(all.map((row) => row.unit))].sort(
@@ -85,7 +91,7 @@ export function GenerationPrices({
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
-        <select
+        <NativeSelect
           aria-label="筛选生成模型厂商"
           value={vendor}
           onChange={(e) => setVendor(e.target.value)}
@@ -94,8 +100,8 @@ export function GenerationPrices({
           {vendors.map((v) => (
             <option key={v}>{v}</option>
           ))}
-        </select>
-        <select
+        </NativeSelect>
+        <NativeSelect
           aria-label="筛选计费单位"
           value={unitFilter}
           onChange={(e) => setUnitFilter(e.target.value)}
@@ -104,31 +110,41 @@ export function GenerationPrices({
           {units.map((u) => (
             <option key={u}>{u}</option>
           ))}
-        </select>
-        <select
-          aria-label="单价排序"
-          value={descending ? 'desc' : 'asc'}
-          onChange={(e) => setDescending(e.target.value === 'desc')}
+        </NativeSelect>
+        <NativeSelect
+          aria-label="排序方式"
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
         >
-          <option value="asc">单价从低到高</option>
-          <option value="desc">单价从高到低</option>
-        </select>
+          <option value="price-asc">单价从低到高</option>
+          <option value="price-desc">单价从高到低</option>
+          <option value="date-desc">发布时间从新到旧</option>
+          <option value="date-asc">发布时间从旧到新</option>
+        </NativeSelect>
       </div>
-      {units.map((unit) => {
+      {(byDate ? [null] : units).map((unit) => {
         const group = rows
-          .filter((row) => row.unit === unit)
+          .filter((row) => unit === null || row.unit === unit)
           .sort((a, b) => {
+            if (byDate) {
+              const left = releaseByModel[a.model]?.date;
+              const right = releaseByModel[b.model]?.date;
+              if (!left || !right) return Number(!left) - Number(!right);
+              const order = left.localeCompare(right);
+              return sort === 'date-desc' ? -order : order;
+            }
             const x = rate(a),
               y = rate(b);
             if (x === null || y === null)
               return Number(x === null) - Number(y === null);
-            return descending ? y - x : x - y;
+            return sort === 'price-desc' ? y - x : x - y;
           });
         if (!group.length) return null;
         return (
-          <section key={unit} className="gen-section">
+          <section key={unit ?? 'chronology'} className="gen-section">
             <h2>
-              按{unit}计费 <small>{group.length} 条报价</small>
+              {unit === null ? '按发布时间' : `按${unit}计费`}{' '}
+              <small>{group.length} 条报价</small>
             </h2>
             <div className="panel gen-table-wrap">
               <table className="gen-table">
@@ -136,12 +152,13 @@ export function GenerationPrices({
                   <tr>
                     <th>模型与渠道</th>
                     <th>生成规格与条件</th>
-                    <th>每{unit}价格</th>
+                    <th>{unit === null ? '单价' : `每${unit}价格`}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {group.map((row) => {
                     const value = rate(row);
+                    const release = releaseByModel[row.model];
                     return (
                       <tr key={row.id}>
                         <td>
@@ -150,6 +167,22 @@ export function GenerationPrices({
                             {row.vendor} · {row.channel}
                           </span>
                           <code>{row.apiModel}</code>
+                          {byDate &&
+                            (release ? (
+                              <a
+                                href={release.source}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                发布于{' '}
+                                <time dateTime={release.date}>
+                                  {release.date}
+                                </time>
+                                <ArrowUpRight size={12} />
+                              </a>
+                            ) : (
+                              <span>发布时间待核验</span>
+                            ))}
                         </td>
                         <td>
                           <b>{row.spec}</b>
@@ -159,6 +192,7 @@ export function GenerationPrices({
                           <strong>
                             {value === null ? '待核验' : money(value, currency)}
                           </strong>
+                          {byDate && <span>每{row.unit}</span>}
                           {row.price !== null && row.currency !== currency && (
                             <span>原价 {money(row.price, row.currency)}</span>
                           )}
@@ -196,7 +230,10 @@ export function GenerationPrices({
         </p>
       )}
       <p className="page-footer">
-        各组按相同计费单位排序。币种换算采用 1 USD ≈ {fx.toFixed(4)} CNY。
+        {byDate
+          ? '按模型公开发布日排序，日期待核验的型号排在最后。'
+          : '各组按相同计费单位排序。'}
+        币种换算采用 1 USD ≈ {fx.toFixed(4)} CNY。
       </p>
     </>
   );

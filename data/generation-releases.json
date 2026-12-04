@@ -1,0 +1,102 @@
+{
+  "Seedream 5.5": {
+    "date": "2026-11-09",
+    "source": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5"
+  },
+  "Seedance 2.5": {
+    "date": "2026-07-31",
+    "source": "https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5"
+  },
+  "万相 2.7 Image": {
+    "date": "2026-04-01",
+    "source": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-wan2-7-redefining-personalized-and"
+  },
+  "万相 2.7 Image Pro": {
+    "date": "2026-04-01",
+    "source": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-wan2-7-redefining-personalized-and"
+  },
+  "万相 3.0 Video": {
+    "date": "2026-08-06",
+    "source": "https://help.aliyun.com/zh/model-studio/newly-released-models"
+  },
+  "万相 3.0 Video Prime": {
+    "date": "2026-08-20",
+    "source": "https://help.aliyun.com/zh/model-studio/newly-released-models"
+  },
+  "千问图像 3.0": {
+    "date": "2026-08-04",
+    "source": "https://help.aliyun.com/zh/model-studio/newly-released-models"
+  },
+  "千问图像 3.0 Pro": {
+    "date": "2026-07-20",
+    "source": "https://help.aliyun.com/zh/model-studio/newly-released-models"
+  },
+  "可灵 3.0 Pro": {
+    "date": "2026-02-05",
+    "source": "https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/keling30xiliemoxingquanmianshangxian"
+  },
+  "可灵 4.0": {
+    "date": "2026-10-15",
+    "source": "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-officially-launches-next-generation-kling-40-raising/"
+  },
+  "海螺 2.3 Pro": {
+    "date": "2025-10-28",
+    "source": "https://www.minimax.io/news/minimax-hailuo-23"
+  },
+  "GPT Image 2.6 Sunburst": {
+    "date": "2026-11-04",
+    "source": "https://openai.com/index/introducing-images-2-6/"
+  },
+  "GPT Image 2.6 Flare": {
+    "date": "2026-11-04",
+    "source": "https://openai.com/index/introducing-images-2-6/"
+  },
+  "Nano Banana 2.1": {
+    "date": "2026-10-06",
+    "source": "https://aistudio.google.com/docs/changelog#10-06-2026"
+  },
+  "Nano Banana 2 Lite": {
+    "date": "2026-06-30",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni-flash-nano-banana-2-lite/"
+  },
+  "Nano Banana 2": {
+    "date": "2026-02-26",
+    "source": "https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/"
+  },
+  "Nano Banana Pro": {
+    "date": "2025-11-20",
+    "source": "https://blog.google/innovation-and-ai/products/nano-banana-pro/"
+  },
+  "Gemini Omni 1.2 Flash": {
+    "date": "2026-11-05",
+    "source": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
+  },
+  "Veo 3.1": {
+    "date": "2025-10-15",
+    "source": "https://blog.google/innovation-and-ai/products/veo-updates-flow/"
+  },
+  "FLUX 3.1 Image": {
+    "date": "2026-12-03",
+    "source": "https://bfl.ai/blog/flux-3-1"
+  },
+  "Ideogram 4.6": {
+    "date": "2026-11-19",
+    "source": "https://ideogram.ai/models/4.6/"
+  },
+  "Grok Imagine Image 2.0": {
+    "date": "2026-08-07",
+    "source": "https://grok.com/news/grok-imagine-image-2"
+  },
+  "Grok Imagine Video 1.5": {
+    "date": "2026-06-03",
+    "source": "https://grok.com/news/grok-imagine-1-5"
+  },
+  "Grok Imagine Video 1.5 Lite": {
+    "date": "2026-10-08",
+    "source": "https://x.com/imagine/status/2108280250673352929"
+  },
+  "Seedance 2.5 Flash": {
+    "date": "2026-11-12",
+    "source": "https://www.linkedin.com/pulse/dreamina-seedance-25-flash-brings-faster-video-generation-lower-dghhc"
+  }
+}

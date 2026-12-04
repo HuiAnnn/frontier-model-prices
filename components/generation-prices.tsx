@@ -2,34 +2,16 @@
 
 import { useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
-import offers from '@/data/generation.json';
-import releases from '@/data/generation-releases.json';
+import {
+  catalogRows,
+  releaseByModel,
+  type GenerationOffer,
+} from '@/lib/generation-catalog';
 import { NativeSelect } from '@/components/ui/native-select';
 import type { Currency } from '@/lib/catalog';
 import { catalog } from '@/lib/catalog';
 import { convert } from '@/lib/pricing';
-import { videoPricePerSecond, type VideoConversion } from '@/lib/video-pricing';
-
-interface GenerationOffer {
-  id: string;
-  kind: string;
-  model: string;
-  vendor: string;
-  apiModel: string;
-  channel: string;
-  currency: string;
-  price: number | null;
-  unit: string;
-  spec: string;
-  conditions: string;
-  source: string;
-  checkedAt: string;
-  conversion?: VideoConversion;
-}
-const catalogRows: GenerationOffer[] = offers;
-const releaseByModel: Partial<
-  Record<string, { date: string; source: string; label?: string }>
-> = releases;
+import { videoPricePerSecond } from '@/lib/video-pricing';
 
 export function GenerationPrices({
   kind,

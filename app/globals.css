@@ -2366,3 +2366,22 @@ h1 {
 .video-calculation summary { cursor: pointer; color: #0066cc; }
 
 .video-rate-note { margin: 14px 0; font-size: 13px; color: #616168; }
+
+.media-comparison .title-row { margin-bottom: 24px; }
+.media-scenario { display: flex; gap: 16px 24px; align-items: end; flex-wrap: wrap; padding: 18px 22px; margin: 0 0 20px; }
+.media-scenario label { display: grid; gap: 6px; font-size: 13px; font-weight: 550; }
+.media-scenario input, .media-scenario select { height: 38px; width: 144px; border: 1px solid #d2d2d7; border-radius: 8px; background: #fff; padding-inline: 10px; font-size: 15px; font-weight: 400; }
+.media-scenario > span, .media-spec-table small { color: #63636a; font-size: 13px; }
+.media-spec-table small { display: block; margin-top: 7px; }
+.media-spec-table select { width: 100%; text-overflow: ellipsis; }
+.media-spec-table tr + tr > * { border-top: 1px solid #e8e8ed; }
+.media-total strong { color: #0066cc; font-size: clamp(20px, 2vw, 32px); font-weight: 640; line-height: 1.2; }
+.media-spec-table td { font-variant-numeric: tabular-nums; }
+.media-comparison .comparison-table-wrap { margin-top: 16px; }
+@media (max-width: 650px) {
+  .media-scenario { padding: 14px; gap: 12px; }
+  .media-scenario label { flex: 1; min-width: 100px; }
+  .media-scenario input, .media-scenario select { width: 100%; }
+}
+
+.media-evidence { display: flex; flex-wrap: wrap; gap: 6px 14px; }

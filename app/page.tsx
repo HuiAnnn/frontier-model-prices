@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { ChannelLink } from '@/components/channel-link';
-import { GenerationPrices } from '@/components/generation-prices';
+import { GenerationWorkspace } from '@/components/generation-workspace';
 import { ModelComparison } from '@/components/model-comparison';
 import { Button } from '@/components/ui/button';
 import {
@@ -1528,8 +1528,9 @@ export default function Home() {
             </footer>
           </TabsContent>
           {(['image', 'video'] as const).map((kind) => (
-            <TabsContent value={kind} key={kind}>
-              <GenerationPrices
+            <TabsContent value={kind} key={kind} keepMounted>
+              <GenerationWorkspace
+                active={kind === category}
                 kind={kind}
                 currency={currency}
                 fx={

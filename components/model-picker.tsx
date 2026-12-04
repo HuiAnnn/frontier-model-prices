@@ -14,13 +14,39 @@ import { catalog } from '@/lib/catalog';
 import { formatTokens } from '@/lib/pricing';
 import { COMPARISON_LIMIT, validComparison } from '@/lib/comparison';
 
+export interface PickerModel {
+  id: string;
+  name: string;
+  vendor: string;
+  description: string;
+  searchTerms?: string;
+}
+
+const textChoices: (PickerModel & { tier: string })[] = catalog.models.map(
+  (model) => ({
+    id: model.id,
+    name: model.name,
+    vendor: model.vendor,
+    tier: model.tier,
+    description: `${formatTokens(model.context)} 上下文 · ${
+      model.vision === null
+        ? '图片能力待核验'
+        : model.vision
+          ? '图片理解'
+          : '文本模型'
+    }`,
+  }),
+);
+
 export function ModelPicker({
+  choices = textChoices,
   selected,
   replaceId,
   returnFocus,
   onApply,
   onClose,
 }: {
+  choices?: PickerModel[];
   selected: string[];
   replaceId: string | null;
   returnFocus: HTMLElement;
@@ -30,11 +56,12 @@ export function ModelPicker({
   const [draft, setDraft] = useState(selected);
   const [query, setQuery] = useState('');
   const [vendor, setVendor] = useState('all');
-  const vendors = [...new Set(catalog.models.map((m) => m.vendor))];
-  const results = catalog.models.filter(
+  const modelsById = new Map(choices.map((model) => [model.id, model]));
+  const vendors = [...new Set(choices.map((model) => model.vendor))];
+  const results = choices.filter(
     (m) =>
       (vendor === 'all' || m.vendor === vendor) &&
-      [m.name, m.id, m.vendor]
+      [m.name, m.id, m.vendor, m.searchTerms]
         .join(' ')
         .toLocaleLowerCase()
         .includes(query.trim().toLocaleLowerCase()),
@@ -44,7 +71,7 @@ export function ModelPicker({
       const next = selected.map((current) =>
         current === replaceId ? id : current,
       );
-      if (validComparison(next, catalog.models)) onApply(next);
+      if (validComparison(next, choices)) onApply(next);
     } else {
       setDraft((current) =>
         current.includes(id)
@@ -75,7 +102,7 @@ export function ModelPicker({
           <DialogDescription>
             {replaceId
               ? '搜索型号或按厂商浏览，点击即可替换当前一列。'
-              : `从 ${catalog.models.length} 款模型中选择 2–4 款，已选顺序就是对比顺序。`}
+              : `从 ${choices.length} 款模型中选择 2–4 款，已选顺序就是对比顺序。`}
           </DialogDescription>
         </DialogHeader>
         <Button
@@ -127,9 +154,9 @@ export function ModelPicker({
               <button
                 key={id}
                 onClick={() => choose(id)}
-                aria-label={`移除 ${catalog.models.find((m) => m.id === id)!.name}`}
+                aria-label={`移除 ${modelsById.get(id)?.name ?? id}`}
               >
-                <span>{catalog.models.find((m) => m.id === id)!.name}</span>
+                <span>{modelsById.get(id)?.name ?? id}</span>
                 <X size={12} />
               </button>
             ))}
@@ -158,17 +185,13 @@ export function ModelPicker({
               >
                 <span className="picker-model-text">
                   <small>
-                    {model.vendor} · {model.tier}
+                    {model.vendor}
+                    {'tier' in model && typeof model.tier === 'string'
+                      ? ` · ${model.tier}`
+                      : ''}
                   </small>
                   <strong>{model.name}</strong>
-                  <span>
-                    {formatTokens(model.context)} 上下文 ·{' '}
-                    {model.vision === null
-                      ? '图片能力待核验'
-                      : model.vision
-                        ? '图片理解'
-                        : '文本模型'}
-                  </span>
+                  <span>{model.description}</span>
                 </span>
                 <span className="picker-check" aria-hidden="true">
                   {checked && <Check size={15} />}
@@ -206,7 +229,7 @@ export function ModelPicker({
             {!replaceId && (
               <Button
                 className="apple-primary"
-                disabled={!validComparison(draft, catalog.models)}
+                disabled={!validComparison(draft, choices)}
                 onClick={() => onApply(draft)}
               >
                 比较所选模型

@@ -3,7 +3,10 @@ import { calculatorRouteKey } from './pricing.ts';
 export { BENCHMARK_VERSION, comparableBenchmark } from './benchmarks.ts';
 
 export const COMPARISON_LIMIT = 4;
-export function validComparison(ids: string[], models: Model[]): boolean {
+export function validComparison(
+  ids: string[],
+  models: ReadonlyArray<Pick<Model, 'id'>>,
+): boolean {
   return (
     ids.length >= 2 &&
     ids.length <= COMPARISON_LIMIT &&

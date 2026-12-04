@@ -661,7 +661,7 @@
     "url": "https://platform.kimi.com/docs/guide/kimi-k2-7-code-quickstart",
     "checkedAt": "2026-10-22",
     "kind": "官方文档",
-    "note": ""
+    "note": "旧版规格记录。原快速入门地址现跳转至当前模型列表，可用范围见 Kimi 当前模型列表及定价。"
   },
   {
     "id": "kimi-k26-spec",
@@ -669,7 +669,7 @@
     "url": "https://platform.kimi.com/docs/guide/kimi-k2-6-quickstart",
     "checkedAt": "2026-10-22",
     "kind": "官方文档",
-    "note": ""
+    "note": "旧版规格记录。原快速入门地址现跳转至当前模型列表，可用范围见 Kimi 当前模型列表及定价。"
   },
   {
     "id": "kimi-api",
@@ -1782,5 +1782,93 @@
     "kind": "独立评测",
     "checkedAt": "2026-12-04",
     "note": "AA Intelligence Index v5.0.2，速度为参考测量。"
+  },
+  {
+    "id": "or:mistralai/mistral-large-4-0",
+    "title": "OpenRouter · Mistral: Mistral Large 4 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/mistralai/mistral-large-4-0/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:xiaomi/mimo-v2.6-pro",
+    "title": "OpenRouter · Xiaomi: MiMo-V2.6-Pro 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/xiaomi/mimo-v2.6-pro/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:xiaomi/mimo-v2.6-flash",
+    "title": "OpenRouter · Xiaomi: MiMo-V2.6-Flash 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/xiaomi/mimo-v2.6-flash/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:tencent/hy4",
+    "title": "OpenRouter · Tencent: Hy4 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/tencent/hy4/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:tencent/hy4-flash",
+    "title": "OpenRouter · Tencent: Hy4 flash 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/tencent/hy4-flash/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:amazon/ergo-1.0",
+    "title": "OpenRouter · Amazon Ergo 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/amazon/ergo-1.0/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:meta/muse-ember",
+    "title": "OpenRouter · Meta: Muse Ember 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/meta/muse-ember/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:stepfun/step-5",
+    "title": "OpenRouter · StepFun: Step 5 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/stepfun/step-5/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:meta/muse-wonder",
+    "title": "OpenRouter · Meta: Muse Wonder 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/meta/muse-wonder/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:nvidia/nemotron-3.5-super-vl",
+    "title": "OpenRouter · NVIDIA: Nemotron 3.5 Super VL 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/nvidia/nemotron-3.5-super-vl/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
+  },
+  {
+    "id": "or:baidu/ernie-light-dt-1.0-intl",
+    "title": "OpenRouter · Baidu: ERNIE-Light-DT-1.0 路由报价",
+    "url": "https://openrouter.ai/api/v1/models/baidu/ernie-light-dt-1.0-intl/endpoints",
+    "checkedAt": "2026-12-04",
+    "kind": "渠道接口",
+    "note": "指定上游的公开报价快照，不保证自动路由最终成交价格。"
   }
 ]

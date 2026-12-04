@@ -245,7 +245,7 @@ function ModelLabel({ model, onClick }: { model: Model; onClick: () => void }) {
       <span
         className="vendor-avatar"
         style={
-          { '--vendor-color': colors[model.vendor] } as React.CSSProperties
+          { '--vendor-color': colors[model.vendor] ?? '#545b68' } as React.CSSProperties
         }
       >
         {model.vendor === '通义千问'

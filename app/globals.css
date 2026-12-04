@@ -2361,3 +2361,8 @@ h1 {
   .gen-search, .gen-filters [data-slot="native-select-wrapper"]:last-child { grid-column: 1 / -1; }
   .gen-filters [data-slot="native-select-wrapper"] { width: 100%; }
 }
+
+.video-calculation { margin-top: 6px; font-size: 12px; }
+.video-calculation summary { cursor: pointer; color: #0066cc; }
+
+.video-rate-note { margin: 14px 0; font-size: 13px; color: #616168; }

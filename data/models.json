@@ -1491,5 +1491,203 @@
       "kimi-format"
     ],
     "benchmark": null
+  },
+  {
+    "id": "amazon/ergo-1.0",
+    "name": "Amazon Ergo",
+    "vendor": "Amazon",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1048576,
+    "maxOutput": 131072,
+    "vision": false,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:amazon/ergo-1.0",
+      "or-models"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "stepfun/step-5",
+    "name": "Step 5",
+    "vendor": "阶跃星辰",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1048576,
+    "maxOutput": 64000,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:stepfun/step-5",
+      "or-models"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "xiaomi/mimo-v2.6-flash",
+    "name": "MiMo-V2.6-Flash",
+    "vendor": "小米",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1048576,
+    "maxOutput": 131072,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:xiaomi/mimo-v2.6-flash",
+      "or-models"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "xiaomi/mimo-v2.6-pro",
+    "name": "MiMo-V2.6-Pro",
+    "vendor": "小米",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1048576,
+    "maxOutput": 131072,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:xiaomi/mimo-v2.6-pro",
+      "or-models"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "tencent/hy4",
+    "name": "Hy4",
+    "vendor": "腾讯",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1048576,
+    "maxOutput": 65536,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:tencent/hy4",
+      "or-models"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "tencent/hy4-flash",
+    "name": "Hy4 flash",
+    "vendor": "腾讯",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1048576,
+    "maxOutput": 65536,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:tencent/hy4-flash",
+      "or-models"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "meta/muse-ember",
+    "name": "Muse Ember",
+    "vendor": "Meta",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1048576,
+    "maxOutput": 524288,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:meta/muse-ember",
+      "or-models"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "meta/muse-wonder",
+    "name": "Muse Wonder",
+    "vendor": "Meta",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1048576,
+    "maxOutput": 943718,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:meta/muse-wonder",
+      "or-models"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "mistralai/mistral-large-4-0",
+    "name": "Mistral Large 4",
+    "vendor": "Mistral AI",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:mistralai/mistral-large-4-0",
+      "or-models"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "nvidia/nemotron-3.5-super-vl",
+    "name": "Nemotron 3.5 Super VL",
+    "vendor": "NVIDIA",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1048576,
+    "maxOutput": 943718,
+    "vision": true,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:nvidia/nemotron-3.5-super-vl",
+      "or-models"
+    ],
+    "benchmark": null
+  },
+  {
+    "id": "baidu/ernie-light-dt-1.0-intl",
+    "name": "ERNIE-Light-DT-1.0",
+    "vendor": "百度",
+    "tier": "渠道收录",
+    "status": "API 渠道可用",
+    "context": 1024000,
+    "maxOutput": 131072,
+    "vision": false,
+    "tools": true,
+    "structured": true,
+    "reasoning": "以所选端点支持的推理设置与输出计费规则为准。",
+    "sourceIds": [
+      "or:baidu/ernie-light-dt-1.0-intl",
+      "or-models"
+    ],
+    "benchmark": null
   }
 ]

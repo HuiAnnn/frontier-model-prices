@@ -37,7 +37,7 @@
   },
   "可灵 4.0": {
     "date": "2026-10-15",
-    "source": "https://ir.kuaishou.com/news-releases/news-release-details/kling-ai-officially-launches-next-generation-kling-40-raising/"
+    "source": "https://kuaishou.gcs-web.com/node/11766/pdf"
   },
   "海螺 2.3 Pro": {
     "date": "2025-10-28",
@@ -73,7 +73,7 @@
   },
   "Veo 3.1": {
     "date": "2025-10-15",
-    "source": "https://blog.google/innovation-and-ai/products/veo-updates-flow/"
+    "source": "https://blog.google/innovation-and-ai/technology/developers-tools/veo-3-1-gemini-api/"
   },
   "FLUX 3.1 Image": {
     "date": "2026-12-03",
@@ -98,5 +98,196 @@
   "Seedance 2.5 Flash": {
     "date": "2026-11-12",
     "source": "https://www.linkedin.com/pulse/dreamina-seedance-25-flash-brings-faster-video-generation-lower-dghhc"
+  },
+  "MAGI-2": {
+    "date": "2026-11-24",
+    "source": "https://sand.ai/blog/magi-2/"
+  },
+  "Runway Gen-4.5": {
+    "date": "2025-12-01",
+    "source": "https://runway.com/research/introducing-runway-gen-4.5"
+  },
+  "Runway Aleph 2.0": {
+    "date": "2026-05-21",
+    "source": "https://runway.com/news/introducing-aleph-2-and-edit-studio"
+  },
+  "Luma Ray 3.2": {
+    "date": "2026-06-09",
+    "source": "https://lumalabs.ai/news/introducing-ray-3-2"
+  },
+  "LTX-2.5 Fast": {
+    "date": "2026-08-11",
+    "source": "https://docs.ltx.io/changelog/2026/8/11"
+  },
+  "LTX-2.5 Pro": {
+    "date": "2026-08-11",
+    "source": "https://docs.ltx.io/changelog/2026/8/11"
+  },
+  "Vidu Q4 Preview": {
+    "date": "2026-10-07",
+    "source": "https://www.globenewswire.com/news-release/2026/10/07/3376813/0/en/shengshu-technology-launches-vidu-q4-preview-a-next-generation-ai-video-model-built-for-lifelike-performances.html"
+  },
+  "PixVerse V6": {
+    "date": "2026-03-30",
+    "source": "https://pixverse.ai/en/blog/pixverse-launches-v6-advancing-ai-video-generation"
+  },
+  "HappyHorse 1.1": {
+    "date": "2026-06-16",
+    "source": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+  },
+  "MiniMax H3": {
+    "date": "2026-07-31",
+    "source": "https://www.minimax.io/blog/minimax-h3"
+  },
+  "MiniMax H3 Max": {
+    "date": "2026-08-27",
+    "source": "https://blog.fal.ai/introducing-h3-max-by-fal/"
+  },
+  "可灵 4.0 Flash": {
+    "date": "2026-09-28",
+    "source": "https://kling.ai/blog/kling40-kling-visual-realism-creative-control-introducing-storytelling?tab=all",
+    "basis": "限量首发"
+  },
+  "FLUX 3 Video": {
+    "date": "2026-08-04",
+    "source": "https://bfl.ai/blog/flux-3-video"
+  },
+  "FLUX 3 Max": {
+    "date": "2026-10-19",
+    "source": "https://fal.ai/articles"
+  },
+  "Veo 3.1 Fast": {
+    "date": "2025-10-15",
+    "source": "https://blog.google/innovation-and-ai/technology/developers-tools/veo-3-1-gemini-api/"
+  },
+  "Veo 3.1 Lite": {
+    "date": "2026-03-31",
+    "source": "https://blog.google/innovation-and-ai/technology/ai/veo-3-1-lite/"
+  },
+  "Pika H3 Flex": {
+    "date": "2026-10-29",
+    "source": "https://creation.pika.art/blog/pika-h3-flex"
+  },
+  "HeyGen Video 1.0": {
+    "date": "2026-09-30",
+    "source": "https://www.heygen.com/blog/heygen-october-2026-release"
+  },
+  "PixVerse C1": {
+    "date": "2026-04-07",
+    "source": "https://pixverse.ai/en/blog/pixverse-introduces-c1-ai-video-model-for-film-production"
+  },
+  "混元视频 1.5": {
+    "date": "2025-11-21",
+    "source": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/main/LICENSE"
+  },
+  "PixVerse V6 Max": {
+    "date": "2026-10-22",
+    "source": "https://docs.platform.pixverse.ai/changelog-2394996m0",
+    "label": "API 开放于"
+  },
+  "MAI Image 2.7": {
+    "date": "2026-11-17",
+    "source": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+    "label": "API 开放于"
+  },
+  "MAI Image 2.7 Flash": {
+    "date": "2026-11-17",
+    "source": "https://microsoft.ai/news/introducing-mai-image-2-7/",
+    "label": "API 开放于"
+  },
+  "MiniMax H3 Image": {
+    "date": "2026-11-10",
+    "source": "https://platform.minimax.io/docs/release-notes/models"
+  },
+  "MiniMax H3 Image Highspeed": {
+    "date": "2026-11-10",
+    "source": "https://platform.minimax.io/docs/release-notes/models"
+  },
+  "可灵 Image 4.0": {
+    "date": "2026-11-17",
+    "source": "https://fal.ai/kling-image-4"
+  },
+  "Recraft V4.1 Flash V2": {
+    "date": "2026-11-13",
+    "source": "https://www.recraft.ai/blog/meet-recraft-v4-1-flash"
+  },
+  "Recraft V4.1": {
+    "date": "2026-05-14",
+    "source": "https://www.recraft.ai/blog/recraft-v4-1-more-beautiful-by-nature"
+  },
+  "Recraft V4.1 Pro": {
+    "date": "2026-05-14",
+    "source": "https://www.recraft.ai/blog/recraft-v4-1-more-beautiful-by-nature"
+  },
+  "Muse Image": {
+    "date": "2026-07-07",
+    "source": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/"
+  },
+  "Gen-4 Image": {
+    "date": "2025-05-16",
+    "source": "https://docs.dev.runwayml.com/changelog/",
+    "label": "API 开放于"
+  },
+  "Gen-4 Image Turbo": {
+    "date": "2025-08-19",
+    "source": "https://docs.dev.runwayml.com/changelog/",
+    "label": "API 开放于"
+  },
+  "ERNIE-Image": {
+    "date": "2026-04-15",
+    "source": "https://ernie.baidu.com/research/posts/ernie-image/"
+  },
+  "ERNIE-Image Turbo": {
+    "date": "2026-04-15",
+    "source": "https://ernie.baidu.com/research/posts/ernie-image/"
+  },
+  "GLM-Image": {
+    "date": "2026-01-14",
+    "source": "https://z.ai/blog/glm-image"
+  },
+  "混元 Image 3.5 Preview": {
+    "date": "2026-09-22",
+    "source": "https://x.com/TencentHunyuan/status/2102226552310419473"
+  },
+  "HunyuanImage 3.0 Instruct": {
+    "date": "2026-01-26",
+    "source": "https://github.com/Tencent-Hunyuan/HunyuanImage-3.0"
+  },
+  "Krea 3": {
+    "date": "2026-10-12",
+    "source": "https://www.krea.ai/press"
+  },
+  "FIBO 2.0": {
+    "date": "2026-10-20",
+    "source": "https://fal.ai/changelog",
+    "label": "API 开放于"
+  },
+  "Luma Uni-1.1": {
+    "date": "2026-05-05",
+    "source": "https://lumalabs.ai/news/uni-1-1-api"
+  },
+  "Luma Uni-1 Max": {
+    "date": "2026-05-21",
+    "source": "https://lumalabs.ai/legal/training-content-summary-uni"
+  },
+  "Ideogram Vector": {
+    "date": "2026-10-22",
+    "source": "https://ideogram.ai/features/about/"
+  },
+  "Vidu Q2 Image": {
+    "date": "2025-12-02",
+    "source": "https://api.fal.ai/v1/models?endpoint_id=fal-ai/vidu/q2/text-to-image"
+  },
+  "Stable Diffusion 3.5 Large": {
+    "date": "2024-10-22",
+    "source": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5/"
+  },
+  "Stable Diffusion 3.5 Large Turbo": {
+    "date": "2024-10-22",
+    "source": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5/"
+  },
+  "Stable Diffusion 3.5 Medium": {
+    "date": "2024-10-29",
+    "source": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5/"
   }
 }

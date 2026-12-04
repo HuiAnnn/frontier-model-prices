@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { videoPricePerSecond, type VideoConversion } from '../lib/video-pricing.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
@@ -249,7 +250,8 @@ await test('snapshot sources, IDs and tier ranges are valid', () => {
   const modelIds = new Set(data.models.map((m) => m.id));
   assert.equal(modelIds.size, data.models.length);
   assert.equal(new Set(data.offers.map((o) => o.id)).size, data.offers.length);
-  assert.equal(new Set(data.models.map((m) => m.vendor)).size, 10);
+  const vendors = new Set(data.models.map((m) => m.vendor));
+  for (const name of ['OpenAI', 'Anthropic', 'Google', 'xAI', 'DeepSeek', '通义千问', '豆包', '智谱', 'Kimi', 'MiniMax']) assert.ok(vendors.has(name), name);
   for (const s of data.sources) {
     assert.match(s.url, /^https:\/\//);
     assert.match(s.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
@@ -489,4 +491,43 @@ await test('Kimi K3 cache writes replace ordinary input, while missing legacy qu
   assert.ok(legacy.every((o) => !o.verified && estimate(o, usage).total === null));
   assert.ok(!data.offers.some((o) => o.channel === 'official' &&
     o.modelId === 'deepseek/deepseek-v4.1-flash'));
+});
+
+await test('video offers preserve native prices and normalize all verified specs to output seconds', () => {
+  const generation = read('generation') as Array<{
+    id: string;
+    kind: string;
+    model: string;
+    currency: string;
+    source: string;
+    unit: string;
+    price: number;
+    conversion?: VideoConversion;
+  }>;
+  const video = generation.filter((row) => row.kind === 'video');
+  for (const row of video) {
+    const perSecond = videoPricePerSecond(row);
+    assert.ok(perSecond !== null && perSecond >= 0, row.id);
+    if (row.unit !== '秒') {
+      assert.ok(row.conversion?.formula, row.id);
+      assert.match(row.conversion.source, /^https:\/\//);
+    }
+  }
+  const expected = { 'media-009': 0.069504, 'media-033': 1.512, 'media-034': 1.8144, 'media-053': 0.49 / 6 };
+  for (const [id, price] of Object.entries(expected)) {
+    const row = video.find((r) => r.id === id)!;
+    assert.ok(Math.abs(videoPricePerSecond(row)! - price) < 1e-10, id);
+  }
+  const magi = video.filter((r) => r.model === 'MAGI-2');
+  assert.ok(magi.some((r) => r.currency === 'CNY' && videoPricePerSecond(r) === 0.5));
+  assert.ok(magi.some((r) => r.currency === 'USD' && videoPricePerSecond(r) === 0.08));
+});
+
+await test('unknown, unconvertible and invalid video prices stay outside the numeric ranking', () => {
+  assert.equal(videoPricePerSecond({ price: null, unit: '秒' }), null);
+  assert.equal(videoPricePerSecond({ price: 0, unit: '秒' }), 0);
+  assert.equal(videoPricePerSecond({ price: 1, unit: '条' }), null);
+  assert.equal(videoPricePerSecond({ price: 1, unit: '条', conversion: {
+    billedUnits: 1, outputSeconds: 0, formula: '', source: '',
+  } }), null);
 });
